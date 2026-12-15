@@ -1,0 +1,38 @@
+[site]
+url = "https://sluglang.github.io/crawl/"
+title = "Crawl"
+description = "A roguelike played in a web browser by everyone on one server, in one shared world. Written in Slug."
+language = "en"
+
+[defaults]
+template = "docs"
+
+[markdown]
+heading_ids = true
+highlight = true
+
+[features]
+search = true
+sitemap = true
+
+[theme]
+path = "themes/slug-docs"
+
+[menus]
+main = [
+    { label = "Play", page = "index.md" },
+    { label = "Guide", page = "docs/guide.md" },
+    { label = "Slug", url = "https://sluglang.org/" },
+    { label = "GitHub", url = "https://github.com/sluglang/crawl" },
+]
+footer = [
+    { label = "Guide", page = "docs/guide.md" },
+    { label = "Releases", url = "https://github.com/sluglang/crawl/releases" },
+    { label = "GitHub", url = "https://github.com/sluglang/crawl" },
+]
+
+[content]
+readme_index = true
+mounts = [
+    { path = "../docs", prefix = "docs", exclude = ["releasing.md", "release-notes"], source_root = "..", source_url = "https://github.com/sluglang/crawl/blob/master/" },
+]

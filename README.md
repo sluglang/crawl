@@ -2,7 +2,8 @@
 
 A roguelike played in a web browser by everyone on one server, in one shared
 world that goes on whether anyone is playing or not. It is written in
-[Slug](https://sluglang.org/).
+[Slug](https://sluglang.org/). See
+[the website](https://sluglang.github.io/crawl/).
 
 ## Play it in a container
 
@@ -37,6 +38,18 @@ slug add <name>         # depend on a clutch
 
 `slug-lang/` introduces the language; `slug init --sync` updates it.
 `.slug/docs/` documents Slug and the dependencies; it is generated.
+
+## Website
+
+The source of the website is in `website/`, with the guide and decisions
+mounted from `docs/`, so edit them there. Build it with
+[SSG](https://github.com/sluglang/ssg) 0.2.0:
+
+```sh
+slug ssg-0.2.0.clutch serve --project website --port 8000
+```
+
+`website/themes/slug-docs` is a copy of SSG's documentation theme.
 
 ## History
 
