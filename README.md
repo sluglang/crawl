@@ -16,6 +16,12 @@ docker run --rm -p 127.0.0.1:8080:8080 -v crawl-world:/work \
 Then open <http://127.0.0.1:8080/>. Ctrl-C saves the world and stops; the
 `crawl-world` volume keeps it for the next run. This runs the newest release.
 
+Crawl is multiplayer. To let others on your network join, publish the port
+with `-p 8080:8080` instead, and give them `http://<your-address>:8080/`,
+with your machine's network address, not the one Crawl prints. Anyone who can
+reach the port can play, over unencrypted HTTP, so don't open it to the
+internet.
+
 ## Run it with Slug
 
 With a [Slug](https://github.com/sluglang/slug-rs/releases) 0.9.0 release on
