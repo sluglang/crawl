@@ -1,0 +1,81 @@
+name: Website
+
+# Publishes website/ and docs/ to https://sluglang.github.io/crawl/. A pull
+# request builds and checks the site, and publishes nothing. The site is built
+# by a released SSG on a released Slug, both pinned.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/website.yml
+      - website/**
+      - docs/**
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/website.yml
+      - website/**
+      - docs/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.event.pull_request.number || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check out SSG's link checker
+        uses: actions/checkout@v5
+        with:
+          repository: sluglang/ssg
+          ref: v0.2.0
+          path: .ssg
+          sparse-checkout: tests
+          persist-credentials: false
+      - name: Install Slug and SSG
+        run: |
+          cd "$RUNNER_TEMP"
+          slug=slug-0.9.0-linux-x86_64
+          curl --fail --location --retry 3 --remote-name \
+            "https://github.com/sluglang/slug-rs/releases/download/v0.9.0/$slug.tar.gz"
+          curl --fail --location --retry 3 --remote-name \
+            https://github.com/sluglang/ssg/releases/download/v0.2.0/ssg-0.2.0.clutch
+          sha256sum --check --strict <<SUMS
+          9cdeed3cd92c79891ed9acbc44dc2cc5c50033a65b796601133bb49e13eeed9f  $slug.tar.gz
+          6686a29f9772137fc15563323565841f5935e6bc0709703cc044aa51830df9c9  ssg-0.2.0.clutch
+          SUMS
+          tar -xzf "$slug.tar.gz"
+          echo "SLUG_HOME=$RUNNER_TEMP/$slug" >> "$GITHUB_ENV"
+      - name: Build and check the site
+        run: |
+          "$SLUG_HOME/bin/slug" "$RUNNER_TEMP/ssg-0.2.0.clutch" build --project website
+          python3 .ssg/tests/check-website.py website/dist --base-path /crawl --canonical https://sluglang.github.io/crawl/
+      - name: Package the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: website/dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
