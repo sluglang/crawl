@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="{{site.language}}">
+{{> head}}
+<body class="home-page">
+{{> header}}
+<main id="main">
+    <section class="hero">
+        <div class="shell hero-inner">
+            <div>
+                <p class="eyebrow">A multiplayer roguelike</p>
+                <h1>One world.<br><em>It never waits.</em></h1>
+                <p class="lede">Crawl is a roguelike played in a web browser by everyone on your server. Monsters breed, factions go to war and towns fall, whether anyone is playing or not.</p>
+                <p class="actions"><a class="button primary" href="#play">Play it now</a><a class="button" href="{{site.base_path}}/docs/guide/">Read the guide</a></p>
+                <p class="hero-note">Free and open source. Runs on your own machine, with Docker, or with Slug on macOS or Linux.</p>
+            </div>
+<pre class="map" aria-hidden="true"><code>##########
+#........#      ######
+#..<b>@</b>.....+......#....#
+#........#      #..<i>g</i>.#
+####+#####      #....#
+   #.#          ##+###
+   #.#############.#
+   #...............#
+   #################</code></pre>
+        </div>
+    </section>
+
+    <section class="shell band split" id="play" aria-labelledby="play-title">
+        <div>
+            <p class="eyebrow">Start a world</p>
+            <h2 id="play-title">One command, then open your browser.</h2>
+            <p>With Docker nothing else needs installing. Open <code>http://127.0.0.1:8080/</code> and you are standing in the streets of the start town.</p>
+            <p>Ctrl-C saves the world. The <code>crawl-world</code> volume keeps it for the next run.</p>
+        </div>
+        <div class="terminal">
+            <div class="terminal-bar"><span>your terminal</span><span>runs the newest release</span></div>
+<pre><code>docker run --rm -p 127.0.0.1:8080:8080 \
+  -v crawl-world:/work \
+  ghcr.io/sluglang/slug \
+  run https://github.com/sluglang/crawl/releases/latest/download/crawl.clutch \
+  --host=0.0.0.0</code></pre>
+<pre class="output"><code># with a Slug release installed
+slug run https://github.com/sluglang/crawl/releases/latest/download/crawl.clutch</code></pre>
+        </div>
+    </section>
+
+    <section class="shell band" aria-labelledby="world">
+        <p class="eyebrow">The world</p>
+        <h2 id="world">A place with its own business.</h2>
+        <div class="cards">
+            <article><h3>Endless below</h3><p>An open surface of woods, lakes and hills, and a dungeon beneath it that goes down without end. Nineteen kinds of monster live at their own depths.</p><a href="{{site.base_path}}/docs/guide/#the-world">The world</a></article>
+            <article><h3>Factions at war</h3><p>Eight factions of humans, dwarfs, kobolds, orcs, trolls and the undead hold the land, choose leaders, make war and make peace.</p><a href="{{site.base_path}}/docs/guide/#the-living-world">The living world</a></article>
+            <article><h3>A past before you</h3><p>Every new world lives through a hundred years before anyone arrives. Some towns are ruins by then, and people still talk about why.</p><a href="{{site.base_path}}/docs/guide/#history">History</a></article>
+            <article><h3>Traders and rumours</h3><p>Towns and forts have markets, inns and captains with bounties. Prices move with war, and innkeepers pass on the news.</p><a href="{{site.base_path}}/docs/guide/#people">People</a></article>
+        </div>
+    </section>
+
+    <section class="showcase">
+        <div class="shell split">
+            <div>
+                <p class="eyebrow">You are part of it</p>
+                <h2>Death is remembered.</h2>
+                <p>Your character leaves a grave where it fell, with everything it carried around it, for you or anyone else to go back for. Deaths and great deeds enter the annals, and innkeepers tell of them.</p>
+            </div>
+            <figure class="epitaph">
+<pre aria-hidden="true"><code>.....
+..<i>_</i>..
+.....</code></pre>
+                <blockquote>Here lies Mara, level 4, killed by the troll, in the summer of year 102.</blockquote>
+            </figure>
+        </div>
+    </section>
+
+    <section class="shell band split">
+        <div>
+            <p class="eyebrow">Multiplayer</p>
+            <h2>Bring your friends.</h2>
+            <p>To let others on your network join, publish the port with <code>-p 8080:8080</code> instead, and give them <code>http://&lt;your-address&gt;:8080/</code>, with your machine's network address, not the one Crawl prints.</p>
+            <p>Anyone who can reach the port can play, over unencrypted HTTP, so don't open it to the internet.</p>
+        </div>
+        <ul class="ticks">
+            <li>Walk into another player to talk, or to give them an item or gold.</li>
+            <li>Say something to everyone who can see you.</li>
+            <li>Play with the keyboard, or with the pad on a touch screen.</li>
+            <li>No accounts, and nobody can attack another player.</li>
+        </ul>
+    </section>
+
+    <section class="shell cta">
+        <h2>The town gates are open.</h2>
+        <p>Crawl is written in <a href="https://sluglang.org/">Slug</a> and served by Slug's own HTTP clutch, with the world saved in SQLite.</p>
+        <p class="actions"><a class="button primary" href="#play">Play it now</a><a class="button" href="https://github.com/sluglang/crawl">View on GitHub</a></p>
+    </section>
+</main>
+{{> footer}}
+</body>
+</html>
