@@ -1,7 +1,10 @@
 # Release Crawl
 
-Crawl is distributed as `crawl-<version>.clutch`, a runnable Slug archive. An
-archive must keep that name to run.
+Crawl is distributed as `crawl-<version>.clutch`, a runnable Slug archive. Each
+release also attaches it as `crawl.clutch`, so that
+`https://github.com/sluglang/crawl/releases/latest/download/crawl.clutch`
+always gives the newest. Slug 0.9.0 runs that name from an address, but not
+from a downloaded file.
 
 ## Prepare the files
 
@@ -20,11 +23,11 @@ temporary directory: it serves a page, and saves when stopped.
 
 ## Review and publish
 
-1. Write `docs/release-notes/<version>.md`, move the Unreleased entries of the
-   changelog into a dated section, and set the version in the download
-   addresses in `README.md` and `docs/guide.md`.
+1. Write `docs/release-notes/<version>.md`, and move the Unreleased entries of
+   the changelog into a dated section.
 2. Tag the reviewed commit `v<version>` and push the tag. Pack from that
-   commit, and attach the archive and `SHA256SUMS` to a GitHub release draft.
-3. After publishing, run the `docker run` command in the README.
+   commit, and attach both archives and `SHA256SUMS` to a GitHub release draft.
+3. After publishing, run the `docker run` command in the README. If the release
+   needs a newer Slug, check that the image's `latest` tag has it.
 4. Point the Docker pages of slug-rs (its README, `docs/reference/docker.md`
-   and the website's Get started page) at the new address.
+   and the website's Get started page) at the address, if they do not yet.

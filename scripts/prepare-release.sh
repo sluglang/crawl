@@ -1,6 +1,7 @@
 #!/bin/sh
 # Packs Crawl, checks that the archive serves a page and saves when stopped,
-# and writes it with SHA256SUMS to dist/release/.
+# and writes it to dist/release/, also as crawl.clutch, whose address stays
+# the same from one release to the next, with SHA256SUMS.
 set -eu
 
 repo=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
@@ -40,6 +41,7 @@ output="$repo/dist/release"
 mkdir -p "$output"
 archive_name=$(basename -- "$archive")
 cd "$scratch/first"
-shasum -a 256 "$archive_name" > SHA256SUMS
-cp "$archive_name" SHA256SUMS "$output/"
-printf 'Prepared %s and %s\n' "$output/$archive_name" "$output/SHA256SUMS"
+cp "$archive_name" crawl.clutch
+shasum -a 256 "$archive_name" crawl.clutch > SHA256SUMS
+cp "$archive_name" crawl.clutch SHA256SUMS "$output/"
+printf 'Prepared %s, %s and %s\n' "$output/$archive_name" "$output/crawl.clutch" "$output/SHA256SUMS"

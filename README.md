@@ -8,13 +8,13 @@ world that goes on whether anyone is playing or not. It is written in
 
 ```sh
 docker run --rm -p 127.0.0.1:8080:8080 -v crawl-world:/work \
-  ghcr.io/sluglang/slug:0.9.0 \
-  run https://github.com/sluglang/crawl/releases/download/v0.1.0/crawl-0.1.0.clutch \
+  ghcr.io/sluglang/slug \
+  run https://github.com/sluglang/crawl/releases/latest/download/crawl.clutch \
   --host=0.0.0.0
 ```
 
 Then open <http://127.0.0.1:8080/>. Ctrl-C saves the world and stops; the
-`crawl-world` volume keeps it for the next run.
+`crawl-world` volume keeps it for the next run. This runs the newest release.
 
 ## Run it with Slug
 
