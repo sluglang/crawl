@@ -2,6 +2,8 @@
 title = "Crawl"
 description = "A roguelike played in a web browser by everyone on one server, in one shared world."
 order = 0
+template = "home"
+home = true
 +++
 
 # Crawl

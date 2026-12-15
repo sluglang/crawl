@@ -20,7 +20,7 @@ path = "themes/slug-docs"
 
 [menus]
 main = [
-    { label = "Play", page = "index.md" },
+    { label = "Home", page = "index.md" },
     { label = "Guide", page = "docs/guide.md" },
     { label = "Slug", url = "https://sluglang.org/" },
     { label = "GitHub", url = "https://github.com/sluglang/crawl" },
