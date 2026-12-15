@@ -1,7 +1,7 @@
-val game = import("slug.games.crawl")
-val empire = import("slug.games.crawl.empire")
-val town = import("slug.games.crawl.town")
-val level = import("slug.games.crawl.level")
+val game = import("crawl")
+val empire = import("crawl.empire")
+val town = import("crawl.town")
+val level = import("crawl.level")
 val {assertEqual, assertTrue} = import("slug.test")
 val {filter, map, range, reduce, all, any, must} = import("slug.std")
 
@@ -18,7 +18,7 @@ val inside = fn(walls:level.Walls|nil, x:num, y:num):bool {
 }
 
 @test
-val aWorldHasNoHistoryUnlessAskedFor = fn() {
+export val aWorldHasNoHistoryUnlessAskedFor = fn() {
     game.newGame(1)
     val e = game.current().world.empire
     assertEqual([e.step, e.chronicle, e.fallen], [0, [], []])
@@ -26,7 +26,7 @@ val aWorldHasNoHistoryUnlessAskedFor = fn() {
 }
 
 @test
-val historyAgesTheWorldAndSomeSettlementsFall = fn() {
+export val historyAgesTheWorldAndSomeSettlementsFall = fn() {
     game.newGame(6, {history: 75})
     val w = game.current().world
     assertEqual(w.empire.step, 300)
@@ -46,7 +46,7 @@ val historyAgesTheWorldAndSomeSettlementsFall = fn() {
 }
 
 @test
-val aRuinIsEmptyBrokenAndHasAWayDownInside = fn() {
+export val aRuinIsEmptyBrokenAndHasAWayDownInside = fn() {
     val s = filter(town.place(1, 32), fn(s) { s.kind == "town" })[1]
     val ground = level.generate(1, s.cx, s.cy, 0, 32)
     val standing = town.build(1, ground, s)
@@ -61,7 +61,7 @@ val aRuinIsEmptyBrokenAndHasAWayDownInside = fn() {
 }
 
 @test
-val theDungeonUnderARuinIsRicher = fn() {
+export val theDungeonUnderARuinIsRicher = fn() {
     game.newGame(6, {history: 75})
     game.join("a", "Ann")
     val s = filter(game.current().world.settlements, fn(s) { s.kind == "ruin" })[0]
@@ -86,7 +86,7 @@ val told = {
 }
 
 @test
-val eventsAreToldInWords = fn() {
+export val eventsAreToldInWords = fn() {
     val where = empire.placeName(7, "1,2,1")
     val tell = fn(event:map<str, any|nil>):str { empire.tell(7, told, ({step: 0, at: "1,2,1"} + event) as empire.Event) }
     assertEqual(tell({kind: "settled", by: 0}), "The Redaxe Horde settled the land " + where + ".")
@@ -104,7 +104,7 @@ val eventsAreToldInWords = fn() {
 }
 
 @test
-val theAnnalsKeepTheGreatEventsForGood = fn() {
+export val theAnnalsKeepTheGreatEventsForGood = fn() {
     game.newGame(6, {history: 75})
     val e = game.current().world.empire
     // The chronicle has only the latest; the annals keep every great event.
@@ -120,7 +120,7 @@ val theAnnalsKeepTheGreatEventsForGood = fn() {
 }
 
 @test
-val seasonsAreStepsFourToAYear = fn() {
+export val seasonsAreStepsFourToAYear = fn() {
     assertEqual([empire.yearOf(0), empire.seasonOf(0)], [1, "spring"])
     assertEqual([empire.yearOf(3), empire.seasonOf(3)], [1, "winter"])
     assertEqual([empire.yearOf(300), empire.seasonOf(300)], [76, "spring"])

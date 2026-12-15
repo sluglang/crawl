@@ -1,7 +1,7 @@
-val game = import("slug.games.crawl")
-val empire = import("slug.games.crawl.empire")
-val town = import("slug.games.crawl.town")
-val rng = import("slug.games.crawl.rng")
+val game = import("crawl")
+val empire = import("crawl.empire")
+val town = import("crawl.town")
+val rng = import("crawl.rng")
 val {assertEqual, assertTrue} = import("slug.test")
 val {filter, map, range, reduce, all, any, must} = import("slug.std")
 
@@ -18,7 +18,7 @@ val steps = fn(e:empire.Empire, seed:num, n:num):empire.Empire {
 val heldBy = fn(e:empire.Empire, i:num):list<str> { filter(keys(e.holds), fn(k) { e.holds[k] == i }) }
 
 @test
-val territoriesAreRegionsAtABandOfDepths = fn() {
+export val territoriesAreRegionsAtABandOfDepths = fn() {
     assertEqual(map([0, 1, 3, 4, 6, 7, 30], fn(d) { empire.bandOf(d) }), [0, 1, 1, 2, 2, 3, 3])
     assertEqual(empire.territoryOf(5, 9, 4), "1,2,2")
     assertEqual(empire.territoryOf(-1, 0, 0), "-1,0,0")
@@ -26,7 +26,7 @@ val territoriesAreRegionsAtABandOfDepths = fn() {
 }
 
 @test
-val aNewWorldHasEightFactionsAndTheHumansHoldTheSettlements = fn() {
+export val aNewWorldHasEightFactionsAndTheHumansHoldTheSettlements = fn() {
     val e = created(1)
     assertEqual(map(e.factions, fn(f) { f.people }), ["humans", "humans", "dwarfs", "kobolds", "orcs", "orcs", "trolls", "undead"])
     assertEqual(len(filter(e.factions, fn(f) { len(filter(e.factions, fn(g) { g.name == f.name })) == 1 })), 8)
@@ -43,7 +43,7 @@ val aNewWorldHasEightFactionsAndTheHumansHoldTheSettlements = fn() {
 }
 
 @test
-val factionsGrowFightAndKeepTheirSettlements = fn() {
+export val factionsGrowFightAndKeepTheirSettlements = fn() {
     val e0 = created(2)
     val e = steps(e0, 2, 150)
     assertEqual(e.step, 150)
@@ -56,7 +56,7 @@ val factionsGrowFightAndKeepTheirSettlements = fn() {
 }
 
 @test
-val playersKillsWeakenTheFactionHoldingTheLand = fn() {
+export val playersKillsWeakenTheFactionHoldingTheLand = fn() {
     val e = created(3)
     val orcs = 4
     val key = heldBy(e, orcs)[0]
@@ -69,7 +69,7 @@ val playersKillsWeakenTheFactionHoldingTheLand = fn() {
 }
 
 @test
-val theHolderDecidesWhichPeoplesKindsThrive = fn() {
+export val theHolderDecidesWhichPeoplesKindsThrive = fn() {
     val e = created(4) + {holds: {"1,1,2": 4, "2,2,1": 0}}
     val base = ["kobold", "jackal", "bat", "snake", "hobgoblin", "floating eye", "orc"]
     val orcLand = empire.habitatAt(e, "1,1,2", base)
@@ -80,7 +80,7 @@ val theHolderDecidesWhichPeoplesKindsThrive = fn() {
 }
 
 @test
-val fortsPostBountiesOnThePeoplesBelowThem = fn() {
+export val fortsPostBountiesOnThePeoplesBelowThem = fn() {
     val e = created(5) + {holds: {"2,3,0": 0, "2,3,1": 3, "2,3,2": 4}}
     val generous = e + {factions: e.factions[:0] + [e.factions[0] + {traits: e.factions[0].traits + {greedy: -2}}] + e.factions[1:]}
     val greedy = e + {factions: e.factions[:0] + [e.factions[0] + {traits: e.factions[0].traits + {greedy: 2}}] + e.factions[1:]}
@@ -90,7 +90,7 @@ val fortsPostBountiesOnThePeoplesBelowThem = fn() {
 }
 
 @test
-val marketsChargeMoreAtWarAndUnderGreed = fn() {
+export val marketsChargeMoreAtWarAndUnderGreed = fn() {
     val e = created(6) + {holds: {"0,0,0": 0}, step: 10}
     val f = e.factions[0] + {traits: e.factions[0].traits + {greedy: 0}, lastFight: -100}
     val peace = e + {factions: [f] + e.factions[1:]}
@@ -108,7 +108,7 @@ val setPlayer = fn(id:str, fields:map<str, any|nil>) {
 }
 
 @test
-val theEmpireTakesAStepEverySoManyTicks = fn() {
+export val theEmpireTakesAStepEverySoManyTicks = fn() {
     game.newGame(7, {empireEvery: 5})
     game.join("a", "Ann")
     map(range(11), fn(_) { game.tick([], ["a"]) })
@@ -116,7 +116,7 @@ val theEmpireTakesAStepEverySoManyTicks = fn() {
 }
 
 @test
-val aWorldSavedBeforeEmpiresGainsOne = fn() {
+export val aWorldSavedBeforeEmpiresGainsOne = fn() {
     game.newGame(8)
     val s = game.snapshot()
     game.load(s + {world: s.world + {empire: nil}})
@@ -124,7 +124,7 @@ val aWorldSavedBeforeEmpiresGainsOne = fn() {
 }
 
 @test
-val aCaptainPaysForKillsUnderTheirRegion = fn() {
+export val aCaptainPaysForKillsUnderTheirRegion = fn() {
     game.newGame(9)
     game.join("a", "Ann")
     val p = game.playerOf("a")
@@ -156,7 +156,7 @@ val aCaptainPaysForKillsUnderTheirRegion = fn() {
 }
 
 @test
-val killingAPeoplesMonsterCountsForTheEmpireAndForBounties = fn() {
+export val killingAPeoplesMonsterCountsForTheEmpireAndForBounties = fn() {
     game.newGame(10)
     game.join("a", "Ann")
     val p = game.playerOf("a")
@@ -188,7 +188,7 @@ val contains = fn(xs:str|list<str>, v:str):bool {
 }
 
 @test
-val factionsGoToWarAndMakePeace = fn() {
+export val factionsGoToWarAndMakePeace = fn() {
     val e = steps(created(2), 2, 150)
     val wars = filter(e.annals, fn(a) { a.kind == "war" })
     assertTrue(len(wars) >= 3)
@@ -206,7 +206,7 @@ val factionsGoToWarAndMakePeace = fn() {
 }
 
 @test
-val warsAreToldInWords = fn() {
+export val warsAreToldInWords = fn() {
     val e = {factions: [{name: "the Gnash Pack"}, {name: "the Stonebrow Clan"}], annals: [], chronicle: []}
     val tell = fn(event:map<str, any|nil>):str { empire.tell(7, e, ({step: 4, by: 0, against: 1, at: "1,1,1"} + event) as empire.Event) }
     assertEqual(tell({kind: "declared"}), "The Gnash Pack went to war with the Stonebrow Clan.")
@@ -219,7 +219,7 @@ val warsAreToldInWords = fn() {
 }
 
 @test
-val aBrokenFactionRisesAgain = fn() {
+export val aBrokenFactionRisesAgain = fn() {
     val e0 = steps(created(2), 2, 20)
     // The trolls lose everything, long enough ago.
     val trolls = filter(range(len(e0.factions)), fn(i) { e0.factions[i].people == "trolls" })[0]
@@ -236,7 +236,7 @@ val aBrokenFactionRisesAgain = fn() {
 }
 
 @test
-val killsCostAShareOfAFactionsStrength = fn() {
+export val killsCostAShareOfAFactionsStrength = fn() {
     val e = created(3)
     val orcs = filter(range(len(e.factions)), fn(i) { e.factions[i].people == "orcs" })[0]
     val k = heldBy(e, orcs)[0]
@@ -250,7 +250,7 @@ val killsCostAShareOfAFactionsStrength = fn() {
 }
 
 @test
-val factionsHaveLeadersWhoDieAndAreSucceeded = fn() {
+export val factionsHaveLeadersWhoDieAndAreSucceeded = fn() {
     val e0 = created(2)
     assertTrue(all(range(len(e0.factions)), fn(i) { empire.leaderOf(e0, i) != nil }))
     assertEqual(string.split(empire.leaderOf(e0, 4) ?? "", " ")[0], "Warlord")
@@ -264,7 +264,7 @@ val factionsHaveLeadersWhoDieAndAreSucceeded = fn() {
 }
 
 @test
-val leadersAreToldOf = fn() {
+export val leadersAreToldOf = fn() {
     val e = {factions: [{name: "the Gnash Pack"}, {name: "the Stonebrow Clan"}], annals: [], chronicle: []}
     val tell = fn(event:map<str, any|nil>):str { empire.tell(7, e, ({step: 4, by: 0, against: 1, at: "1,1,1"} + event) as empire.Event) }
     assertEqual(tell({kind: "declared", leader: "Chief Yip the Sly"}), "Chief Yip the Sly led the Gnash Pack to war with the Stonebrow Clan.")
@@ -282,7 +282,7 @@ val leadersAreToldOf = fn() {
 }
 
 @test
-val battlesAreCountedWhereTheyAreFought = fn() {
+export val battlesAreCountedWhereTheyAreFought = fn() {
     val e = steps(created(2), 2, 150)
     val fought = filter(keys(e.lands), fn(k) { empire.landOf(e, k).battles > 0 })
     assertTrue(len(fought) > 10)

@@ -1,6 +1,6 @@
-val game = import("slug.games.crawl")
-val web = import("slug.games.crawl.web")
-val store = import("slug.games.crawl.store")
+val game = import("crawl")
+val web = import("crawl.web")
+val store = import("crawl.store")
 val sqlite = import("slug.db.sqlite")
 val {assertEqual, assertTrue} = import("slug.test")
 val {map, filter, Result, orThrow, must} = import("slug.std")
@@ -43,7 +43,7 @@ val opened = fn() { store.open(":memory:") /> orThrow(failed) }
 val saved = fn(db) { store.read(db) /> orThrow(failed) }
 
 @test
-val aMissingWorldIsAnError = fn() {
+export val aMissingWorldIsAnError = fn() {
     val db = opened()
     defer store.close(db)
     val result = store.read(db)
@@ -52,7 +52,7 @@ val aMissingWorldIsAnError = fn() {
 }
 
 @test
-val anotherLayoutIsRefused = fn() {
+export val anotherLayoutIsRefused = fn() {
     val fs = import("slug.io.fs")
     val root = fs.temporaryDirectory("crawl-store-test-")
     defer fs.removeAll(root)
@@ -67,7 +67,7 @@ val anotherLayoutIsRefused = fn() {
 }
 
 @test
-val aSavedWorldReadsBackAsItWas = fn() {
+export val aSavedWorldReadsBackAsItWas = fn() {
     val db = opened()
     defer store.close(db)
     assertTrue(!store.has(db))
@@ -86,7 +86,7 @@ val aSavedWorldReadsBackAsItWas = fn() {
 }
 
 @test
-val aResumedWorldGoesOnAsIfItNeverStopped = fn() {
+export val aResumedWorldGoesOnAsIfItNeverStopped = fn() {
     val db = opened()
     defer store.close(db)
     val ids = twoPlaying(4)
@@ -100,7 +100,7 @@ val aResumedWorldGoesOnAsIfItNeverStopped = fn() {
 }
 
 @test
-val onlyWhatChangedIsWrittenAgain = fn() {
+export val onlyWhatChangedIsWrittenAgain = fn() {
     val db = opened()
     defer store.close(db)
     val ids = twoPlaying(5)
@@ -118,7 +118,7 @@ val onlyWhatChangedIsWrittenAgain = fn() {
 }
 
 @test
-val aNewCharacterRemembersNothingOfTheOldOne = fn() {
+export val aNewCharacterRemembersNothingOfTheOldOne = fn() {
     val db = opened()
     defer store.close(db)
     val ids = twoPlaying(6)
@@ -137,7 +137,7 @@ val aNewCharacterRemembersNothingOfTheOldOne = fn() {
 }
 
 @test
-val clearingForgetsTheWorld = fn() {
+export val clearingForgetsTheWorld = fn() {
     val db = opened()
     defer store.close(db)
     twoPlaying(7)
@@ -148,7 +148,7 @@ val clearingForgetsTheWorld = fn() {
 }
 
 @test
-val playersWhoJoinAResumedWorldAreNumberedOn = fn() {
+export val playersWhoJoinAResumedWorldAreNumberedOn = fn() {
     val db = opened()
     defer store.close(db)
     web.start(8)

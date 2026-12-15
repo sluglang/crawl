@@ -1,6 +1,6 @@
-val game = import("slug.games.crawl")
-val data = import("slug.games.crawl.data")
-val level = import("slug.games.crawl.level")
+val game = import("crawl")
+val data = import("crawl.data")
+val level = import("crawl.level")
 val {assertEqual, assertTrue} = import("slug.test")
 val {filter, must} = import("slug.std")
 val {await} = import("slug.channel")
@@ -62,7 +62,7 @@ val kobold = fn(x:num, y:num):level.Monster {
 }
 
 @test
-val monstersMoveEveryTickWhileSomeoneIsThere = fn() {
+export val monstersMoveEveryTickWhileSomeoneIsThere = fn() {
     val spot = setUp(1)
     setChunk("a", {monsters: [kobold(spot.x + 4, spot.y)]})
     tick1([], ["a"])
@@ -71,7 +71,7 @@ val monstersMoveEveryTickWhileSomeoneIsThere = fn() {
 }
 
 @test
-val chunksWithNoOnePresentStayStill = fn() {
+export val chunksWithNoOnePresentStayStill = fn() {
     val spot = setUp(2)
     setChunk("a", {monsters: [kobold(spot.x + 4, spot.y)]})
     tick1([], ["b"])
@@ -79,14 +79,14 @@ val chunksWithNoOnePresentStayStill = fn() {
 }
 
 @test
-val eachPlayerActsOnceATick = fn() {
+export val eachPlayerActsOnceATick = fn() {
     val spot = setUp(3)
     tick1([key("a", "l"), key("a", "l"), key("a", "l")], ["a"])
     assertEqual(game.playerOf("a").x, spot.x + 1)
 }
 
 @test
-val monstersActOnceATickHoweverManyAct = fn() {
+export val monstersActOnceATickHoweverManyAct = fn() {
     val spot = setUp(4)
     val a = game.playerOf("a")
     setPlayer("b", {cx: a.cx, cy: a.cy, depth: a.depth, x: spot.x + 4, y: spot.y})
@@ -97,7 +97,7 @@ val monstersActOnceATickHoweverManyAct = fn() {
 }
 
 @test
-val runningTakesOneStepATick = fn() {
+export val runningTakesOneStepATick = fn() {
     val spot = setUp(5)
     tick1([{id: "a", key: "l", shift: true}], ["a"])
     assertEqual(game.playerOf("a").x, spot.x + 1)
@@ -109,7 +109,7 @@ val runningTakesOneStepATick = fn() {
 }
 
 @test
-val frozenPlayersLoseTheirTurns = fn() {
+export val frozenPlayersLoseTheirTurns = fn() {
     val spot = setUp(6)
     setPlayer("a", {frozen: 2})
     tick1([key("a", "l")], ["a"])
@@ -120,7 +120,7 @@ val frozenPlayersLoseTheirTurns = fn() {
 }
 
 @test
-val onlyPlayersWhoSpendATurnGetHungry = fn() {
+export val onlyPlayersWhoSpendATurnGetHungry = fn() {
     setUp(7)
     val food = game.playerOf("a").food
     val turn = game.current().world.turn
@@ -132,7 +132,7 @@ val onlyPlayersWhoSpendATurnGetHungry = fn() {
 }
 
 @test
-val messagesAreTheTicksOwn = fn() {
+export val messagesAreTheTicksOwn = fn() {
     setUp(8)
     tick1([key("a", "e")], ["a"])
     assertEqual(game.playerOf("a").messages, ["Eat which item? (space to cancel)"])
@@ -143,7 +143,7 @@ val messagesAreTheTicksOwn = fn() {
 }
 
 @test
-val monstersActEveryFewTicks = fn() {
+export val monstersActEveryFewTicks = fn() {
     val spot = setUp(9)
     setChunk("a", {monsters: [kobold(spot.x + 4, spot.y)]})
     val turn = game.current().world.turn
@@ -171,7 +171,7 @@ val rememberedAfterSteps = fn(seed:num, apart:bool):list<map<str, list<str>>> {
 }
 
 @test
-val lookingInAForkRemembersWhatATickWould = fn() {
+export val lookingInAForkRemembersWhatATickWould = fn() {
     val looked = rememberedAfterSteps(10, false)
     assertEqual(rememberedAfterSteps(10, true), looked)
     assertTrue(len(keys(looked[0])) > 0 && len(keys(looked[1])) > 0)

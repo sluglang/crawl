@@ -1,10 +1,10 @@
 /**
- * slug.games.crawl.web — Crawl in a web browser
+ * crawl.web — Crawl in a web browser
  *
  * Serves one world of Crawl over `slug.net.http` to everyone who opens the
- * page, drawn as HTML from the Mustache templates in the clutch's assets
+ * page, drawn as HTML from the Mustache templates in the project's assets
  * (`page.mustache`, `game.mustache`, and `pack-item.mustache`), with its
- * style and script beside them. The engine is `slug.games.crawl`.
+ * style and script beside them. The engine is `crawl`.
  *
  * The world runs on a tick (150 milliseconds by default). The page posts
  * each key the game knows to `/key`, which queues it for that browser's
@@ -25,7 +25,7 @@
  * of its width or height of an edge.
  *
  * Given a database, `serve` saves the world in it every few seconds with
- * `slug.games.crawl.store`, and carries on the world it holds when it
+ * `crawl.store`, and carries on the world it holds when it
  * starts, so a restart loses at most the last few seconds.
  *
  * Walking into another player opens a menu over the map, to talk, from a
@@ -46,7 +46,7 @@
  *
  * ```slug
  * val tcp = import("slug.net.tcp")
- * val web = import("slug.games.crawl.web")
+ * val web = import("crawl.web")
  *
  * web.serve(tcp.listen("127.0.0.1", 8080), {seed: 7})
  * ```
@@ -54,13 +54,13 @@
 
 val http = import("slug.net.http")
 val tcp = import("slug.net.tcp")
-val game = import("slug.games.crawl")
-val store = import("slug.games.crawl.store")
+val game = import("crawl")
+val store = import("crawl.store")
 val sqlite = import("slug.db.sqlite")
-val data = import("slug.games.crawl.data")
-val bestiary = import("slug.games.crawl.bestiary")
-val level = import("slug.games.crawl.level")
-val town = import("slug.games.crawl.town")
+val data = import("crawl.data")
+val bestiary = import("crawl.bestiary")
+val level = import("crawl.level")
+val town = import("crawl.town")
 val {map, filter, contains, reduce, range, or, compact, must} = import("slug.std")
 val {chars, fromBytes} = import("slug.string")
 val math = import("slug.math")
@@ -341,7 +341,7 @@ val broadcast = fn(id:str, text:str) {
 
 // --- The view ----------------------------------------------------------------
 //
-// The templates in the clutch's assets draw the game from plain data, which
+// The templates in the project's assets draw the game from plain data, which
 // these functions build. Mustache escapes the text they insert.
 
 val GAME_TEXT = fromBytes(asset("game.mustache"))
@@ -701,7 +701,7 @@ val html = fn(body:str):http.Answer {
     {status: 200, headers: {"Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store"}, body: body}
 }
 
-// A static file from the clutch's assets.
+// A static file from the project's assets.
 val file = fn(name:str, body:bytes):http.Answer {
     {status: 200, headers: {"Content-Type": http.mediaType(name), "Cache-Control": "no-cache"}, body: body}
 }
@@ -810,7 +810,7 @@ val onEvents = fn(request:http.Request):http.Answer { apart(fn() {
 
 /**
  * The HTTP handler for the game: `GET /` serves the page; `/htmx.js`,
- * `/crawl.css`, and `/crawl.js` the clutch's assets; and `POST /key`,
+ * `/crawl.css`, and `/crawl.js` the project's assets; and `POST /key`,
  * `POST /use`, `POST /say`, and `POST /name` play.
  */
 export val handler = fn():http.Handler {
@@ -853,7 +853,7 @@ export val start = fn(worldSeed:num, options:game.Options = {}) {
 }
 
 /**
- * Carries on the world a snapshot holds, such as `slug.games.crawl.store`'s
+ * Carries on the world a snapshot holds, such as `crawl.store`'s
  * `read` gives; its players keep playing when their browsers come back.
  */
 export val resume = fn(saved:game.Saved) {
@@ -884,7 +884,7 @@ val fresh = fn(options:ServeOptions) {
  * `options.pace` ticks (default 4). When it closes, every open page's
  * stream ends, and with a database the world is saved.
  *
- * With `options.db`, a database `slug.games.crawl.store` opened, the world
+ * With `options.db`, a database `crawl.store` opened, the world
  * is saved there every `options.save` ticks (default 20, 3 seconds), and
  * the world it already holds carries on unless `options.new` is true.
  * Otherwise, or with no world saved yet, a new world starts with

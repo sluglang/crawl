@@ -1,5 +1,5 @@
 /**
- * slug.games.crawl.lore — the world's history as its people tell it
+ * crawl.lore — the world's history as its people tell it
  *
  * The people of the surface tell what they have heard, each from where they
  * stand. Events are weighed by how near they happened, how lately, and how
@@ -11,13 +11,13 @@
  * settlement's own past.
  *
  * Each function takes `seed`, the world's seed, `e`, its empire (see
- * `slug.games.crawl.empire`), and `here`, the territory the teller stands
+ * `crawl.empire`), and `here`, the territory the teller stands
  * in, and gives a line, or nil when there is nothing to tell. Everything
  * here is a pure function of its arguments and the generator it runs
  * under; `prices` draws nothing from it.
  */
-val empire = import("slug.games.crawl.empire")
-val rng = import("slug.games.crawl.rng")
+val empire = import("crawl.empire")
+val rng = import("crawl.rng")
 val math = import("slug.math")
 val string = import("slug.string")
 val {map, filter, reduce, range, all} = import("slug.std")

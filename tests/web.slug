@@ -1,6 +1,6 @@
-val web = import("slug.games.crawl.web")
-val game = import("slug.games.crawl")
-val level = import("slug.games.crawl.level")
+val web = import("crawl.web")
+val game = import("crawl")
+val level = import("crawl.level")
 val {toBytes, fromBytes, split, join} = import("slug.string")
 val {recv} = import("slug.channel")
 val json = import("slug.fmt.json")
@@ -66,7 +66,7 @@ val cookieOf = fn(response:http.Answer):str {
 }
 
 @test
-val servesThePageAndHtmx = fn() {
+export val servesThePageAndHtmx = fn() {
     web.start(1)
     val page = get("/")
     assertEqual(page.status, 200)
@@ -83,7 +83,7 @@ val servesThePageAndHtmx = fn() {
 }
 
 @test
-val aNewBrowserJoinsAndKeepsItsPlayer = fn() {
+export val aNewBrowserJoinsAndKeepsItsPlayer = fn() {
     web.start(1)
     val first = get("/")
     val id = cookieOf(first)
@@ -98,7 +98,7 @@ val aNewBrowserJoinsAndKeepsItsPlayer = fn() {
 }
 
 @test
-val keysWaitForTheNextTick = fn() {
+export val keysWaitForTheNextTick = fn() {
     web.start(1)
     val id = web.newPlayer()
     val before = game.playerOf(id)
@@ -110,7 +110,7 @@ val keysWaitForTheNextTick = fn() {
 }
 
 @test
-val unknownKeysAreIgnored = fn() {
+export val unknownKeysAreIgnored = fn() {
     web.start(1)
     val id = web.newPlayer()
     val before = game.playerOf(id)
@@ -122,7 +122,7 @@ val unknownKeysAreIgnored = fn() {
 }
 
 @test
-val aPlayerCanQueueOnlyAFewKeys = fn() {
+export val aPlayerCanQueueOnlyAFewKeys = fn() {
     web.start(1)
     val id = web.newPlayer()
     assertEqual(map4(fn() { web.press(id, "space", false) }), [true, true, true, true])
@@ -134,7 +134,7 @@ val aPlayerCanQueueOnlyAFewKeys = fn() {
 val map4 = fn<T>(body:fn<T>):list<T> { [body(), body(), body(), body()] }
 
 @test
-val itemPromptsOfferMatchingItems = fn() {
+export val itemPromptsOfferMatchingItems = fn() {
     web.start(1)
     val id = web.newPlayer()
     post("/key", "key=e", id)
@@ -149,7 +149,7 @@ val itemPromptsOfferMatchingItems = fn() {
 }
 
 @test
-val clickingAnItemUsesIt = fn() {
+export val clickingAnItemUsesIt = fn() {
     web.start(1)
     val id = web.newPlayer()
     assertEqual(len(game.playerOf(id).pack), 3)
@@ -162,7 +162,7 @@ val clickingAnItemUsesIt = fn() {
 }
 
 @test
-val eachItemHasTheButtonsThatDoSomething = fn() {
+export val eachItemHasTheButtonsThatDoSomething = fn() {
     web.start(1)
     val id = web.newPlayer()
     val html = web.gameHtml(id)
@@ -179,7 +179,7 @@ val eachItemHasTheButtonsThatDoSomething = fn() {
 }
 
 @test
-val dropButtonsDropTheItem = fn() {
+export val dropButtonsDropTheItem = fn() {
     web.start(1)
     val id = web.newPlayer()
     assertEqual(post("/use", "letter=c&action=drop", id).status, 204)
@@ -192,7 +192,7 @@ val dropButtonsDropTheItem = fn() {
 }
 
 @test
-val eventsStreamTheGameAfterEachChange = fn() {
+export val eventsStreamTheGameAfterEachChange = fn() {
     web.start(1)
     val id = web.newPlayer()
     val events = get("/events", id)
@@ -220,7 +220,7 @@ val eventsStreamTheGameAfterEachChange = fn() {
 }
 
 @test
-val pagesThatDrawTheirMapsAreSentItAsData = fn() {
+export val pagesThatDrawTheirMapsAreSentItAsData = fn() {
     web.start(1)
     web.renderMaps("client")
     defer web.renderMaps("server")
@@ -253,7 +253,7 @@ val pagesThatDrawTheirMapsAreSentItAsData = fn() {
 }
 
 @test
-val deathOffersANewCharacterInTheSameWorld = fn() {
+export val deathOffersANewCharacterInTheSameWorld = fn() {
     web.start(1)
     val id = web.newPlayer()
     val alive = game.snapshot()
@@ -273,7 +273,7 @@ val deathOffersANewCharacterInTheSameWorld = fn() {
 }
 
 @test
-val playersSeeEachOther = fn() {
+export val playersSeeEachOther = fn() {
     web.start(1)
     val a = web.newPlayer()
     val b = web.newPlayer()
@@ -289,7 +289,7 @@ val playersSeeEachOther = fn() {
 }
 
 @test
-val aCrowdInViewNamesTheNearestAndCountsTheRest = fn() {
+export val aCrowdInViewNamesTheNearestAndCountsTheRest = fn() {
     web.start(1)
     val me = web.newPlayer()
     // Players 2-10 stand next to player 1, and players 11-13, joining
@@ -314,7 +314,7 @@ val aCrowdInViewNamesTheNearestAndCountsTheRest = fn() {
 // Plays many seeded games with pseudo-random keys for two players: every
 // move renders, and none leaves a --More-- waiting.
 @test
-val randomPlayNeverLeavesMore = fn() {
+export val randomPlayNeverLeavesMore = fn() {
     val keys = ["h", "j", "k", "l", "y", "u", "b", "n", "space", "enter", "e", "q", "r", "w", "a", "d", "c", "f"]
     web.start(3)
     val ids = [web.newPlayer(), web.newPlayer()]
@@ -332,7 +332,7 @@ val randomPlayNeverLeavesMore = fn() {
 }
 
 @test
-val aPromptStaysAboveTheMapWhileTheWorldMoves = fn() {
+export val aPromptStaysAboveTheMapWhileTheWorldMoves = fn() {
     web.start(1)
     val id = web.newPlayer()
     val events = get("/events", id)
@@ -366,7 +366,7 @@ val youAt = fn(row:str):num {
 }
 
 @test
-val theMapScrollsOnlyNearItsEdges = fn() {
+export val theMapScrollsOnlyNearItsEdges = fn() {
     web.start(1)
     val id = web.newPlayer()
     // Put the player at the start of a run of floor eight squares long.
@@ -426,7 +426,7 @@ val streamed = fn(forks:num):list<list<str>> {
 }
 
 @test
-val forksDrawThePagesAsOneTaskDoes = fn() {
+export val forksDrawThePagesAsOneTaskDoes = fn() {
     val alone = streamed(1)
     assertTrue(len(alone[0]) > 2)
     assertEqual(streamed(3), alone)
@@ -454,7 +454,7 @@ val twoSideBySide = fn():list<str> {
 }
 
 @test
-val meetingAnotherPlayerShowsTheMenuAsButtons = fn() {
+export val meetingAnotherPlayerShowsTheMenuAsButtons = fn() {
     val [a, _] = twoSideBySide()
     post("/key", "key=l", a)
     web.tickOnce()
@@ -467,7 +467,7 @@ val meetingAnotherPlayerShowsTheMenuAsButtons = fn() {
 }
 
 @test
-val whatIsTypedIsSaidOnTheNextTick = fn() {
+export val whatIsTypedIsSaidOnTheNextTick = fn() {
     val [a, b] = twoSideBySide()
     // Player 2's page is open, so they hear it.
     get("/events", b, {cols: "80", rows: "22"})
@@ -478,7 +478,7 @@ val whatIsTypedIsSaidOnTheNextTick = fn() {
 }
 
 @test
-val thePageRenamesThePlayerOnTheNextTick = fn() {
+export val thePageRenamesThePlayerOnTheNextTick = fn() {
     web.start(1)
     val id = web.newPlayer()
     assertTrue(includes(textOf(get("/", id)), "value=\"Player 1\""))

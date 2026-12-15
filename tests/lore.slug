@@ -1,9 +1,9 @@
-val game = import("slug.games.crawl")
-val empire = import("slug.games.crawl.empire")
-val lore = import("slug.games.crawl.lore")
-val town = import("slug.games.crawl.town")
-val level = import("slug.games.crawl.level")
-val rng = import("slug.games.crawl.rng")
+val game = import("crawl")
+val empire = import("crawl.empire")
+val lore = import("crawl.lore")
+val town = import("crawl.town")
+val level = import("crawl.level")
+val rng = import("crawl.rng")
 val {assertEqual, assertTrue} = import("slug.test")
 val {filter, map, range, all, any, must} = import("slug.std")
 
@@ -49,14 +49,14 @@ val place = fn(key:str):str { empire.placeName(SEED, key) }
 val under = fn<T>(n:num, f:fn<T>):list<T> { map(range(n), fn(i) { rng.within(rng.mix([i]), f) }) }
 
 @test
-val distanceCountsRegionsAndBands = fn() {
+export val distanceCountsRegionsAndBands = fn() {
     assertEqual(lore.distance("1,1,0", "2,3,1"), 4)
     assertEqual(lore.distance("2,3,1", "1,1,0"), 4)
     assertEqual(lore.distance("1,1,0", "1,1,0"), 0)
 }
 
 @test
-val newsIsOfWhatHappenedNear = fn() {
+export val newsIsOfWhatHappenedNear = fn() {
     val took = "They say the Redaxe Horde took the land " + place("2,1,1") + " from the Iron Compact of Elmby."
     val settled = "They say the Stonebeard Clan settled the land " + place("9,9,1") + "."
     // Each is too far to be heard where the other happened.
@@ -69,7 +69,7 @@ val newsIsOfWhatHappenedNear = fn() {
 }
 
 @test
-val nearerAndLaterNewsIsLikelier = fn() {
+export val nearerAndLaterNewsIsLikelier = fn() {
     val both = world + {chronicle: [
         {step: 30, kind: "took", by: 0, against: 1, at: "3,1,0"},
         {step: 42, kind: "took", by: 0, against: 1, at: "1,1,1"},
@@ -80,7 +80,7 @@ val nearerAndLaterNewsIsLikelier = fn() {
 }
 
 @test
-val legendsAreOfTheGreatEventsNear = fn() {
+export val legendsAreOfTheGreatEventsNear = fn() {
     val elmby = "Elmby held against the Redaxe Horde twice, from the spring of year 6 to the spring of year 7. Its walls still bear the marks."
     assertTrue(all(under(20, fn() { lore.legendNear(SEED, world, "1,1,0") }), fn(l) { l == elmby }))
     assertEqual(lore.legendNear(SEED, world, "30,30,0"), nil)
@@ -90,7 +90,7 @@ val legendsAreOfTheGreatEventsNear = fn() {
 }
 
 @test
-val legendsTellHowSiegesWent = fn() {
+export val legendsTellHowSiegesWent = fn() {
     val siege = {step: 101, kind: "siege", by: 0, against: 1, at: "1,2,0", name: "Elmby"}
     val legend = fn(event:map<str, any|nil>):str { lore.legend(SEED, world, (siege + event) as empire.Event) }
     assertEqual(legend({held: 0, last: 125, fell: true}), "Elmby fell to the Redaxe Horde in the summer of year 32. They say its cellars were never emptied.")
@@ -104,7 +104,7 @@ val legendsTellHowSiegesWent = fn() {
 }
 
 @test
-val guardsFearTheNearestLandFromBelow = fn() {
+export val guardsFearTheNearestLandFromBelow = fn() {
     assertEqual(lore.threat(SEED, world, "1,1,0"), "The Redaxe Horde hold the land " + place("1,1,1") + ". They're right under our feet.")
     assertEqual(lore.threat(SEED, world, "3,1,0"), "The Redaxe Horde hold the land " + place("2,1,1") + ". That's where the trouble comes from.")
     // The orcs' surface land is too far from the dwarfs'; the dwarfs are no threat.
@@ -112,20 +112,20 @@ val guardsFearTheNearestLandFromBelow = fn() {
 }
 
 @test
-val settlementsRememberTheSiegesTheyHeld = fn() {
+export val settlementsRememberTheSiegesTheyHeld = fn() {
     assertEqual(lore.ownWalls(SEED, world, "1,1,0"), "Our walls held against the Redaxe Horde twice, back in the spring of year 6.")
     assertEqual(lore.ownWalls(SEED, world, "5,5,0"), nil)
 }
 
 @test
-val captainsSayWhoTheBountiesAreFor = fn() {
+export val captainsSayWhoTheBountiesAreFor = fn() {
     assertEqual(lore.bountyReason(SEED, world, "1,1,0"),
         "The Redaxe Horde hold the land " + place("1,1,1") + ". Every one of theirs you put down weakens them.")
     assertEqual(lore.bountyReason(SEED, world, "5,5,0"), nil)
 }
 
 @test
-val dealersSayWhyPricesAreWhatTheyAre = fn() {
+export val dealersSayWhyPricesAreWhatTheyAre = fn() {
     // At war: the holder's latest fight.
     assertEqual(lore.prices(SEED, world, "1,1,0"),
         "Prices are up since the Redaxe Horde took the land " + place("2,1,1") + " from the Iron Compact of Elmby.")
@@ -137,14 +137,14 @@ val dealersSayWhyPricesAreWhatTheyAre = fn() {
 }
 
 @test
-val landSaysHowLongItHasBeenHeld = fn() {
+export val landSaysHowLongItHasBeenHeld = fn() {
     assertEqual(lore.heldSince(world, "2,1,1"), "since the spring of year 11")
     assertEqual(lore.heldSince(world, "1,1,0"), "for as long as anyone remembers")
     assertEqual(lore.heldSince(world, "20,20,0"), nil)
 }
 
 @test
-val comingIntoLandSaysWhereAndWhoHoldsIt = fn() {
+export val comingIntoLandSaysWhereAndWhoHoldsIt = fn() {
     assertEqual(lore.arriving(SEED, world, "2,1,1"),
         "You are now " + place("2,1,1") + ", held by the Redaxe Horde since the spring of year 11. It has changed hands three times.")
     assertEqual(lore.arriving(SEED, world, "7,7,0"), "You are now " + place("7,7,0") + ", held by the Redaxe Horde since the autumn of year 8.")
@@ -155,7 +155,7 @@ val comingIntoLandSaysWhereAndWhoHoldsIt = fn() {
 }
 
 @test
-val settlementsShowTheirPast = fn() {
+export val settlementsShowTheirPast = fn() {
     assertEqual(lore.settlementPast(world, "Elmby", false), "Its walls bear the marks of the Redaxe Horde's assaults, held off twice.")
     assertEqual(lore.settlementPast(world, "Oakby", true), "A broken stone by the gate reads: sacked by the Redaxe Horde in the spring of year 2.")
     assertEqual(lore.settlementPast(world, "Highford", false), nil)
@@ -165,7 +165,7 @@ val settlementsShowTheirPast = fn() {
 }
 
 @test
-val inAWarDealersAndGuardsSaySo = fn() {
+export val inAWarDealersAndGuardsSaySo = fn() {
     val warring = world + {wars: [{by: 0, against: 1, began: 30, strength: [100, 100], gains: [0, 0], at: "2,1,1"}]}
     assertEqual(lore.prices(SEED, warring, "1,1,0"), "Prices are up with the war against the Redaxe Horde.")
     assertEqual(lore.war(SEED, warring, "1,1,0"), "We're at war with the Redaxe Horde, since the autumn of year 8.")
@@ -176,7 +176,7 @@ val inAWarDealersAndGuardsSaySo = fn() {
 }
 
 @test
-val battlefieldsTellOfTheirBattles = fn() {
+export val battlefieldsTellOfTheirBattles = fn() {
     val field = world + {lands: world.lands + {"2,1,1": {since: 40, changes: 1, battles: 5, fought: [0, 1]}}}
     assertTrue(lore.battlefield(field, "2,1,1"))
     assertTrue(!lore.battlefield(world, "2,1,1"))
@@ -187,7 +187,7 @@ val battlefieldsTellOfTheirBattles = fn() {
 }
 
 @test
-val peopleNameTheirLeaders = fn() {
+export val peopleNameTheirLeaders = fn() {
     val led = world + {factions: [
         world.factions[0] + {leader: {name: "Warlord Gruk Ashmaw", since: 0}},
         world.factions[1] + {leader: {name: "Reeve Edda Thorne", since: 0}},
@@ -202,7 +202,7 @@ val peopleNameTheirLeaders = fn() {
 }
 
 @test
-val charactersTellOfTheWorldNearThem = fn() {
+export val charactersTellOfTheWorldNearThem = fn() {
     assertEqual(lore.talk("captain", SEED, world, "1,1,0"), lore.bountyReason(SEED, world, "1,1,0"))
     assertEqual(lore.talk("trader", SEED, world, "1,1,0"), lore.prices(SEED, world, "1,1,0"))
     val walls = lore.ownWalls(SEED, world, "1,1,0")
@@ -215,7 +215,7 @@ val charactersTellOfTheWorldNearThem = fn() {
 }
 
 @test
-val newCharactersAndThoseGoingDownHearWhereTheyAre = fn() {
+export val newCharactersAndThoseGoingDownHearWhereTheyAre = fn() {
     game.newGame(2, {history: 75})
     game.join("a", "Ann")
     val w = game.current().world
@@ -235,7 +235,7 @@ val newCharactersAndThoseGoingDownHearWhereTheyAre = fn() {
 }
 
 @test
-val anInnkeeperInAWorldWithAHistoryTellsOfIt = fn() {
+export val anInnkeeperInAWorldWithAHistoryTellsOfIt = fn() {
     game.newGame(1, {history: 75})
     game.join("a", "Ann")
     val lv = game.here("a")

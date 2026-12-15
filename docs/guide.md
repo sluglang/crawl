@@ -3,36 +3,31 @@
 Crawl is a roguelike played in a web browser by everyone on one server, in
 one shared world that goes on whether anyone is playing or not.
 
-It lives in
-the `slug-games-crawl` clutch (`clutch/slug-games-crawl.clutch`), written in
-Slug, and is served over `slug.net.http` with HTMX.
+It is written in Slug, and is served over `slug.net.http` with HTMX.
 
 This guide describes the game as it plays now. The numbers in it are the
-current tuning, not promises; the clutch's module documentation and tests
+current tuning, not promises; the module documentation and tests
 are the authority on exact rules. Why the world is built this way is
 recorded in the decisions
-[Crawl: a shared world](https://github.com/sluglang/slug-rs/blob/master/docs/decisions/2026-10-26-crawl-shared-world.md) and
-[Crawl: a living world](https://github.com/sluglang/slug-rs/blob/master/docs/decisions/2026-11-01-crawl-living-world.md).
-
-The eval's Crawl (`eval/agent/projects/crawl`) is a separate, single-player
-game that this one grew from; nothing here applies to it.
+[Crawl: a shared world](decisions/2026-10-26-crawl-shared-world.md) and
+[Crawl: a living world](decisions/2026-11-01-crawl-living-world.md).
 
 ## Running a server
 
-From the repository root:
+From a checkout, with `slug` from a Slug 0.9.0 release:
 
 ```sh
-target/release/slug clutch/slug-games-crawl.clutch --host=0.0.0.0
+slug . --host=0.0.0.0
 ```
 
-That runs the clutch's one program, `play` (the module
-`slug.games.crawl.play`). It runs on the released clutches its `clutch.toml`
-pins, fetched the first time. To run Crawl elsewhere, pack it into one file,
-which runs on any machine with this version of Slug or later installed:
+That runs `src/main.slug`. It uses the released clutches `project.toml` pins,
+fetched the first time. To run Crawl elsewhere, pack it into one file, which
+runs on any machine with this version of Slug or later installed:
 
 ```sh
-target/release/slug pack clutch/slug-games-crawl.clutch
-./slug-games-crawl-0.9.0.clutch --host=0.0.0.0
+mkdir -p dist
+slug pack . dist
+slug dist/crawl-0.1.0.clutch --host=0.0.0.0
 ```
 
 The server prints its address and the world's seed. Phones and other
@@ -55,7 +50,7 @@ Write options as `--name=value`.
 | `--save=N` | 20 | Ticks between saves. |
 
 The same options can go in a `slug.toml` in the directory the server runs
-from, under `[slug.games.crawl.play]`, as `port = 9000`.
+from, under `[main]`, as `port = 9000`.
 
 The world is saved every few seconds and when the server stops on Ctrl-C or
 SIGTERM; a second Ctrl-C stops it at once, unsaved. Started again on the same

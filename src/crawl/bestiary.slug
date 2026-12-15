@@ -1,8 +1,8 @@
 /**
- * slug.games.crawl.bestiary — the monsters of Crawl's world
+ * crawl.bestiary — the monsters of Crawl's world
  *
  * The monster table the game uses: the eleven kinds of the eval's Crawl
- * (`slug.games.crawl.data`, which is generated and stays as the eval has
+ * (`crawl.data`, which is generated and stays as the eval has
  * it), carried on below depth 8, and the kinds this world adds after them.
  * A monster's `kind` is its index here, so new kinds only ever go at the
  * end.
@@ -15,7 +15,7 @@
  * - `solitary`: lives alone, so never breeds.
  * - `weakens`: a blow that lands may sap strength.
  */
-val data = import("slug.games.crawl.data")
+val data = import("crawl.data")
 val {map} = import("slug.std")
 
 val Monster = data.Monster

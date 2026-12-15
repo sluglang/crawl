@@ -1,5 +1,5 @@
 /**
- * slug.games.crawl.store — a world of Crawl, saved in SQLite
+ * crawl.store — a world of Crawl, saved in SQLite
  *
  * Keeps a world in a SQLite database through `slug.db.sqlite`, so a server
  * can stop and carry on where it left off. The game is still held and run
@@ -16,8 +16,8 @@
  * give, or `Error` with a `StoreError` saying why they could not.
  *
  * ```slug
- * val game = import("slug.games.crawl")
- * val store = import("slug.games.crawl.store")
+ * val game = import("crawl")
+ * val store = import("crawl.store")
  * val {or, orThrow} = import("slug.std")
  *
  * val db = store.open("crawl.db") /> orThrow(fn(e) { Error {type: "crawl.store", msg: store.describe(e)} })
@@ -32,7 +32,7 @@ val {transaction} = import("slug.db.sqlite.transaction")
 val json = import("slug.fmt.json")
 val {map, filter, reduce, Result} = import("slug.std")
 // For the type of what `read` gives.
-val game = import("slug.games.crawl")
+val game = import("crawl")
 
 // The layout of the tables; a database written with another is refused.
 val VERSION = 1

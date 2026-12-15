@@ -1,5 +1,5 @@
 /**
- * slug.games.crawl.town — towns and forts on the surface
+ * crawl.town — towns and forts on the surface
  *
  * Where a world's settlements are, and what each one is like: a town is a
  * walled chunk with four gates and roads out, a market whose trader buys
@@ -7,7 +7,7 @@
  * around a way down into the dungeon, with guards, a captain who pays the
  * bounties posted there, and a quartermaster who deals in weapons and
  * armour. Each fills one surface chunk, built over the
- * terrain `slug.games.crawl.level` makes there.
+ * terrain `crawl.level` makes there.
  *
  * The people in them are characters: `{x, y, role, name}` in a chunk's
  * `characters`. They stand where they are and are never hostile. This
@@ -18,9 +18,9 @@
  * change, and rumours come from a fixed list. The empire layer will set
  * them later.
  */
-val level = import("slug.games.crawl.level")
-val rng = import("slug.games.crawl.rng")
-val data = import("slug.games.crawl.data")
+val level = import("crawl.level")
+val rng = import("crawl.rng")
+val data = import("crawl.data")
 val math = import("slug.math")
 val {map, filter, range} = import("slug.std")
 

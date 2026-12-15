@@ -1,0 +1,5 @@
+val runner = import("slug.test.runner")
+
+val main = fn():num {
+    runner.run(["bestiary", "empire", "graves", "history", "lore", "meeting", "players", "regions", "store", "tick", "towns", "web", "world"], fn(name:str):list { describe(name) })
+}

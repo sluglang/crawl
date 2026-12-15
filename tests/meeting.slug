@@ -1,5 +1,5 @@
-val game = import("slug.games.crawl")
-val level = import("slug.games.crawl.level")
+val game = import("crawl")
+val level = import("crawl.level")
 val {assertEqual, assertTrue} = import("slug.test")
 val {filter, map, range, must} = import("slug.std")
 val math = import("slug.math")
@@ -49,7 +49,7 @@ val openMenu = fn(id:str):{title: str, page: str, entries: list<{key: str, label
 val messagesOf = fn(id:str):list<str> { game.playerOf(id).messages }
 
 @test
-val walkingIntoAnotherPlayerOpensAMenuAndTakesNoTime = fn() {
+export val walkingIntoAnotherPlayerOpensAMenuAndTakesNoTime = fn() {
     sideBySide(1)
     val before = game.playerOf("a")
     val turn = game.current().world.turn
@@ -63,14 +63,14 @@ val walkingIntoAnotherPlayerOpensAMenuAndTakesNoTime = fn() {
 }
 
 @test
-val runningIntoAnotherPlayerStopsWithoutAMenu = fn() {
+export val runningIntoAnotherPlayerStopsWithoutAMenu = fn() {
     sideBySide(2)
     game.command("a", "l", true)
     assertEqual(game.menu("a"), nil)
 }
 
 @test
-val spaceGoesBackAPageAndThenCloses = fn() {
+export val spaceGoesBackAPageAndThenCloses = fn() {
     sideBySide(3)
     meetBo()
     game.command("a", "1", false)
@@ -82,7 +82,7 @@ val spaceGoesBackAPageAndThenCloses = fn() {
 }
 
 @test
-val anyOtherKeyClosesTheMenuAndActsAsUsual = fn() {
+export val anyOtherKeyClosesTheMenuAndActsAsUsual = fn() {
     sideBySide(4)
     meetBo()
     game.command("a", "e", false)
@@ -91,7 +91,7 @@ val anyOtherKeyClosesTheMenuAndActsAsUsual = fn() {
 }
 
 @test
-val whatIsSaidIsHeardByThoseInSight = fn() {
+export val whatIsSaidIsHeardByThoseInSight = fn() {
     sideBySide(5)
     meetBo()
     game.command("a", "1", false)
@@ -103,7 +103,7 @@ val whatIsSaidIsHeardByThoseInSight = fn() {
 }
 
 @test
-val typedWordsAreSaidOnOneLineAndNoLongerThanALine = fn() {
+export val typedWordsAreSaidOnOneLineAndNoLongerThanALine = fn() {
     sideBySide(6)
     game.command("a", "say", false, "  over\there  ")
     assertEqual(messagesOf("a"), ["You say: \"over here\""])
@@ -114,7 +114,7 @@ val typedWordsAreSaidOnOneLineAndNoLongerThanALine = fn() {
 }
 
 @test
-val givingAnItemMovesItToTheOtherPack = fn() {
+export val givingAnItemMovesItToTheOtherPack = fn() {
     sideBySide(7)
     val ann = game.playerOf("a")
     val weapon = ann.weapon ?? ""
@@ -133,7 +133,7 @@ val givingAnItemMovesItToTheOtherPack = fn() {
 }
 
 @test
-val givingGoldMovesIt = fn() {
+export val givingGoldMovesIt = fn() {
     sideBySide(8)
     setPlayer("a", {gold: 35})
     meetBo()
@@ -148,7 +148,7 @@ val givingGoldMovesIt = fn() {
 }
 
 @test
-val aFullPackTakesNothing = fn() {
+export val aFullPackTakesNothing = fn() {
     sideBySide(9)
     val full = map(range(22), fn(i) { {letter: "abcdefghijklmnopqrstuv"[i], item: {kind: "weapon", type: 0, bonus: i}, count: 1} })
     setPlayer("b", {pack: full, weapon: nil, armour: nil})
@@ -161,7 +161,7 @@ val aFullPackTakesNothing = fn() {
 }
 
 @test
-val nothingIsGivenToSomeoneWhoHasMovedAway = fn() {
+export val nothingIsGivenToSomeoneWhoHasMovedAway = fn() {
     sideBySide(10)
     meetBo()
     game.command("a", "2", false)
@@ -173,7 +173,7 @@ val nothingIsGivenToSomeoneWhoHasMovedAway = fn() {
 }
 
 @test
-val playersMeetAcrossAChunkEdge = fn() {
+export val playersMeetAcrossAChunkEdge = fn() {
     game.newGame(11, {size: 8})
     game.join("a", "Ann")
     game.join("b", "Bo")
@@ -200,7 +200,7 @@ val playersMeetAcrossAChunkEdge = fn() {
 val contains = fn(xs:list<str>, v:str|nil):bool { len(filter(xs, fn(x) { x == v })) > 0 }
 
 @test
-val playersCanNameThemselvesAndThoseInSightHear = fn() {
+export val playersCanNameThemselvesAndThoseInSightHear = fn() {
     sideBySide(12)
     game.command("a", "name", false, "  Aria\tof the Vale  ")
     assertEqual(game.playerOf("a").name, "Aria of the Vale")
@@ -219,7 +219,7 @@ val playersCanNameThemselvesAndThoseInSightHear = fn() {
 }
 
 @test
-val aFullPackSaysWhatIsLeftBehind = fn() {
+export val aFullPackSaysWhatIsLeftBehind = fn() {
     sideBySide(13)
     val b = game.playerOf("b")
     setPlayer("b", {depth: 5})
@@ -252,7 +252,7 @@ val openRow = fn():list<{x: num, y: num}> {
 }
 
 @test
-val aPlayerWhoWalkedAwayIsNotMetWhereTheyStood = fn() {
+export val aPlayerWhoWalkedAwayIsNotMetWhereTheyStood = fn() {
     game.newGame(1, {size: 8})
     game.join("a", "Ann")
     game.join("b", "Bo")

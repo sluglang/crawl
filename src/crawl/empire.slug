@@ -1,5 +1,5 @@
 /**
- * slug.games.crawl.empire — peoples, factions and territory
+ * crawl.empire — peoples, factions and territory
  *
  * The empire layer of the living world. Peoples are kinds of beings with a
  * side, above or below, and a home band of depths: humans on the surface,
@@ -49,7 +49,7 @@
  * players' kills up, as counts, at each step. Everything here is a pure
  * function of its arguments and the generator it runs under.
  */
-val rng = import("slug.games.crawl.rng")
+val rng = import("crawl.rng")
 val math = import("slug.math")
 val string = import("slug.string")
 val {map, each, filter, reduce, range, any, remove, compact} = import("slug.std")
@@ -356,7 +356,7 @@ val besides = fn(key:str, regions:num):list<str> {
 
 /**
  * The empires of a new world `size` chunks across and down (0 for no
- * bound, which has none) with `settlements` (see `slug.games.crawl.town`),
+ * bound, which has none) with `settlements` (see `crawl.town`),
  * drawn from the generator it runs under: eight factions, the human ones
  * seated in towns and holding the surface around every settlement, the
  * rest each holding a few territories at their home band.

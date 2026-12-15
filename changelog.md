@@ -1,0 +1,7 @@
+# Changelog
+
+## Unreleased
+
+- Crawl is its own project, moved from the `slug-games-crawl` clutch of
+  [slug-rs](https://github.com/sluglang/slug-rs). Its modules are now `crawl`
+  and `crawl.*`, and its options in `slug.toml` go under `[main]`.

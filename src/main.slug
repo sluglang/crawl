@@ -1,5 +1,5 @@
 /**
- * Plays Crawl in a web browser: serves slug.games.crawl.web and prints its
+ * Plays Crawl in a web browser: serves crawl.web and prints its
  * address.
  *
  * The world is saved in a SQLite database, `--db=PATH` (default crawl.db),
@@ -29,8 +29,8 @@
  * tick, on as many cores (default 1).
  */
 val tcp = import("slug.net.tcp")
-val web = import("slug.games.crawl.web")
-val store = import("slug.games.crawl.store")
+val web = import("crawl.web")
+val store = import("crawl.store")
 val {orThrow} = import("slug.std")
 val secure = import("slug.random.secure")
 val signal = import("slug.os.signal")

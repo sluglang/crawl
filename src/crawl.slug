@@ -13,11 +13,11 @@
  * also say what they type, and everyone who can see them hears it.
  *
  * Monsters live in populations that breed, die off and move from chunk to
- * chunk while no one is there (`slug.games.crawl.region`), so a chunk
+ * chunk while no one is there (`crawl.region`), so a chunk
  * cleared fills again in time, from its neighbours as well as its own.
  *
  * Factions of the peoples above and below hold the land, a region at a band
- * of depths, and fight over it (`slug.games.crawl.empire`): their peoples'
+ * of depths, and fight over it (`crawl.empire`): their peoples'
  * monsters thrive where they hold it, players' kills weaken them, and
  * their nature sets prices and the bounties forts pay.
  *
@@ -25,7 +25,7 @@
  * settlements that fell are ruins: broken walls, no one there, and a richer
  * dungeon below.
  *
- * The surface has towns and forts (`slug.games.crawl.town`), whose people,
+ * The surface has towns and forts (`crawl.town`), whose people,
  * characters, stand in place: walking into one opens their menu, to buy and
  * sell, eat, rest, hear a rumour, or talk.
  *
@@ -33,17 +33,17 @@
  * streets of the town nearest the middle of the world; the world carries
  * on.
  */
-val data = import("slug.games.crawl.data")
-val bestiary = import("slug.games.crawl.bestiary")
-val rng = import("slug.games.crawl.rng")
-val level = import("slug.games.crawl.level")
-val town = import("slug.games.crawl.town")
-val region = import("slug.games.crawl.region")
-val empire = import("slug.games.crawl.empire")
+val data = import("crawl.data")
+val bestiary = import("crawl.bestiary")
+val rng = import("crawl.rng")
+val level = import("crawl.level")
+val town = import("crawl.town")
+val region = import("crawl.region")
+val empire = import("crawl.empire")
 
 // The empire of a world without one yet: no factions, holdings, or lands.
 val NO_EMPIRE = empire.create(0, 0, [])
-val lore = import("slug.games.crawl.lore")
+val lore = import("crawl.lore")
 val string = import("slug.string")
 val math = import("slug.math")
 val {map, filter, reduce, remove, range, each} = import("slug.std")
@@ -226,7 +226,7 @@ var players:map<str, Player> = {}
 var standing:map<str, map<str, bool>> = {}
 
 // The monsters of chunks not made yet, beside those that are, as counts by
-// name (see `slug.games.crawl.region`), by chunk key.
+// name (see `crawl.region`), by chunk key.
 var populations:map<str, region.Counts> = {}
 
 // The player acting now, loaded from `players` by `actAs`, and their id.
@@ -2679,7 +2679,7 @@ val sellPrice = fn(item:level.Item):num { math.max(1, math.div(town.offer(item) 
 val innPrice = fn(base:num):num { math.max(1, math.div(base * factorHere(), 100)) }
 
 // Something a character in `role` says of the world near the acting
-// player (see `slug.games.crawl.lore`), or nil.
+// player (see `crawl.lore`), or nil.
 val tellHere = fn(role:str):str|nil {
     lore.talk(role, world.seed, world.empire, territoryHere())
 }
@@ -3376,7 +3376,7 @@ export val date = fn():{year: num, season: str, part: str, text: str} {
 /**
  * The land the player with `id` is in: `{holder, place, since}`, the name
  * of the faction holding it, or nil, where it is in words, and how long it
- * has been held (see `slug.games.crawl.lore.heldSince`), or nil.
+ * has been held (see `crawl.lore.heldSince`), or nil.
  */
 export val land = fn(id:str):{holder: str|nil, place: str, since: str|nil} {
     lookAs(id, fn() {

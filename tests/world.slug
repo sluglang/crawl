@@ -1,6 +1,6 @@
-val game = import("slug.games.crawl")
-val level = import("slug.games.crawl.level")
-val rng = import("slug.games.crawl.rng")
+val game = import("crawl")
+val level = import("crawl.level")
+val rng = import("crawl.rng")
 val {assertEqual, assertTrue} = import("slug.test")
 val {map, filter, range, must} = import("slug.std")
 
@@ -73,7 +73,7 @@ val eachChunk = fn(body:fn<any|nil, num, num, num>) {
 }
 
 @test
-val mixedSeedsDifferForNeighbours = fn() {
+export val mixedSeedsDifferForNeighbours = fn() {
     assertEqual(rng.mix([1, 2, 3]), rng.mix([1, 2, 3]))
     assertTrue(rng.mix([1, 2, 3]) != rng.mix([1, 2, 4]))
     assertTrue(rng.mix([1, 2, 3]) != rng.mix([1, 3, 2]))
@@ -82,13 +82,13 @@ val mixedSeedsDifferForNeighbours = fn() {
 }
 
 @test
-val chunksAreTheSameEachTime = fn() {
+export val chunksAreTheSameEachTime = fn() {
     assertEqual(level.generate(7, 3, -2, 4), level.generate(7, 3, -2, 4))
     assertTrue(level.generate(7, 3, -2, 4).map != level.generate(7, 4, -2, 4).map)
 }
 
 @test
-val neighboursShareOneOpeningOnEachEdge = fn() {
+export val neighboursShareOneOpeningOnEachEdge = fn() {
     eachChunk(fn(cx, cy, depth) {
         val lv = level.generate(5, cx, cy, depth)
         val east = level.generate(5, cx + 1, cy, depth)
@@ -103,7 +103,7 @@ val neighboursShareOneOpeningOnEachEdge = fn() {
 }
 
 @test
-val everythingInAChunkIsReachable = fn() {
+export val everythingInAChunkIsReachable = fn() {
     eachChunk(fn(cx, cy, depth) {
         val lv = level.generate(9, cx, cy, depth)
         val seen = reach(lv, lv.start)
@@ -124,7 +124,7 @@ val everythingInAChunkIsReachable = fn() {
 }
 
 @test
-val deepChunksHaveMonstersFromTheDeepestTable = fn() {
+export val deepChunksHaveMonstersFromTheDeepestTable = fn() {
     val lv = level.generate(3, 0, 0, 40)
     assertTrue(lv.up != nil)
     assertTrue(len(lv.map) == level.HEIGHT)
@@ -149,7 +149,7 @@ val intoTheDungeon = fn(seed:num, options:game.Options = {}) {
 }
 
 @test
-val walkingOffAnOpeningEntersTheNextChunk = fn() {
+export val walkingOffAnOpeningEntersTheNextChunk = fn() {
     intoTheDungeon(4)
     val before = game.playerOf(ME)
     val row = openOnColumn(game.here(ME), level.WIDTH - 1)[0]
@@ -163,7 +163,7 @@ val walkingOffAnOpeningEntersTheNextChunk = fn() {
 }
 
 @test
-val wallsAtTheEdgeDoNotLeadAnywhere = fn() {
+export val wallsAtTheEdgeDoNotLeadAnywhere = fn() {
     intoTheDungeon(4)
     val row = openOnColumn(game.here(ME), level.WIDTH - 1)[0]
     placePlayer(level.WIDTH - 1, row)
@@ -174,7 +174,7 @@ val wallsAtTheEdgeDoNotLeadAnywhere = fn() {
 }
 
 @test
-val stairsLeadDownAndBackUp = fn() {
+export val stairsLeadDownAndBackUp = fn() {
     intoTheDungeon(6)
     val top = game.playerOf(ME)
     val down = game.here(ME).down
@@ -196,7 +196,7 @@ val stairsLeadDownAndBackUp = fn() {
 }
 
 @test
-val chunksKeepWhatHappenedInThem = fn() {
+export val chunksKeepWhatHappenedInThem = fn() {
     intoTheDungeon(6)
     val key = game.chunkKey(game.playerOf(ME).cx, game.playerOf(ME).cy, 1)
     assertEqual(game.playerOf(ME).depth, 1)
@@ -211,7 +211,7 @@ val chunksKeepWhatHappenedInThem = fn() {
 
 
 @test
-val theViewStitchesChunksTogether = fn() {
+export val theViewStitchesChunksTogether = fn() {
     intoTheDungeon(4)
     val p = game.playerOf(ME)
     val ox = p.cx * level.WIDTH
@@ -236,7 +236,7 @@ val theViewStitchesChunksTogether = fn() {
 // The surface.
 
 @test
-val newCharactersStartOnTheSurfaceNearTheMiddle = fn() {
+export val newCharactersStartOnTheSurfaceNearTheMiddle = fn() {
     game.newGame(3)
     game.join(ME, "me")
     val p = game.playerOf(ME)
@@ -246,7 +246,7 @@ val newCharactersStartOnTheSurfaceNearTheMiddle = fn() {
 }
 
 @test
-val theSurfaceIsOpenCountryWithAWayDown = fn() {
+export val theSurfaceIsOpenCountryWithAWayDown = fn() {
     val each = fn(i:num) {
         if (i < 9) {
             val lv = level.generate(5, 10 + i % 3, 10 + int(i / 3), 0, 32)
@@ -263,7 +263,7 @@ val theSurfaceIsOpenCountryWithAWayDown = fn() {
 }
 
 @test
-val theSurfaceEndsInSeaAtTheWorldsBounds = fn() {
+export val theSurfaceEndsInSeaAtTheWorldsBounds = fn() {
     val corner = level.generate(5, 0, 0, 0, 32)
     assertEqual(corner.map[0], level.WATER * level.WIDTH)
     assertEqual(filter(map(corner.map, fn(row) { row[0] }), fn(c) { c != level.WATER }), [])
@@ -273,7 +273,7 @@ val theSurfaceEndsInSeaAtTheWorldsBounds = fn() {
 }
 
 @test
-val dungeonEdgesAtTheWorldsBoundsHaveNoOpening = fn() {
+export val dungeonEdgesAtTheWorldsBoundsHaveNoOpening = fn() {
     val lv = level.generate(5, 0, 0, 1, 32)
     assertEqual(openOnColumn(lv, 0), [])
     assertEqual(openOnRow(lv, 0), [])
@@ -282,7 +282,7 @@ val dungeonEdgesAtTheWorldsBoundsHaveNoOpening = fn() {
 }
 
 @test
-val anyOpenSquareOfASurfaceEdgeLeadsAcross = fn() {
+export val anyOpenSquareOfASurfaceEdgeLeadsAcross = fn() {
     game.newGame(4)
     game.join(ME, "me")
     val p = game.playerOf(ME)
@@ -301,7 +301,7 @@ val anyOpenSquareOfASurfaceEdgeLeadsAcross = fn() {
 }
 
 @test
-val noOneWalksOffTheWorld = fn() {
+export val noOneWalksOffTheWorld = fn() {
     game.newGame(4)
     game.join(ME, "me")
     val s = game.snapshot()
@@ -314,7 +314,7 @@ val noOneWalksOffTheWorld = fn() {
 }
 
 @test
-val outdoorsPlayersSeeFarButNotThroughTrees = fn() {
+export val outdoorsPlayersSeeFarButNotThroughTrees = fn() {
     game.newGame(4)
     game.join(ME, "me")
     val s = game.snapshot()
@@ -346,7 +346,7 @@ val inViewAgrees = fn():bool {
 }
 
 @test
-val theSquaresInViewAreTheVisibleOnes = fn() {
+export val theSquaresInViewAreTheVisibleOnes = fn() {
     game.newGame(4)
     game.join(ME, "me")
     assertTrue(inViewAgrees())

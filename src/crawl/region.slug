@@ -1,5 +1,5 @@
 /**
- * slug.games.crawl.region — monster populations, as counts
+ * crawl.region — monster populations, as counts
  *
  * The region layer of the living world: each chunk's monsters as counts of
  * each kind, by name, which breed, die off, crowd each other out, and move
@@ -9,12 +9,12 @@
  * it, since there the dungeon runs them.
  *
  * Everything here is a pure function of its arguments and the generator it
- * runs under (see `slug.games.crawl.rng`'s `within`), so the layer can be
+ * runs under (see `crawl.rng`'s `within`), so the layer can be
  * tested alone.
  */
-val data = import("slug.games.crawl.data")
-val bestiary = import("slug.games.crawl.bestiary")
-val rng = import("slug.games.crawl.rng")
+val data = import("crawl.data")
+val bestiary = import("crawl.bestiary")
+val rng = import("crawl.rng")
 val math = import("slug.math")
 val {filter, reduce} = import("slug.std")
 val string = import("slug.string")

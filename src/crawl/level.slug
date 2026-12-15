@@ -16,9 +16,9 @@
  * into the dungeon in each chunk. A world can be bounded, a square of
  * chunks; its surface ends in sea, and its dungeon edges have no openings.
  */
-val data = import("slug.games.crawl.data")
-val bestiary = import("slug.games.crawl.bestiary")
-val rng = import("slug.games.crawl.rng")
+val data = import("crawl.data")
+val bestiary = import("crawl.bestiary")
+val rng = import("crawl.rng")
 val math = import("slug.math")
 val {map, filter} = import("slug.std")
 
@@ -40,7 +40,7 @@ export type Gold = {kind: "gold", amount: num}
 
 /**
  * A potion or scroll of `type`, an index into its kind's table in
- * `slug.games.crawl.data`.
+ * `crawl.data`.
  */
 export type Potion = {kind: "potion", type: num}
 export type Scroll = {kind: "scroll", type: num}
@@ -69,7 +69,7 @@ export type Item = Gold|Potion|Scroll|Food|Weapon|Armour
 export type Thing = {x: num, y: num, item: Item, dropped: bool|nil}
 
 /**
- * A monster at a square: its `kind`, an index into `slug.games.crawl.bestiary`'s
+ * A monster at a square: its `kind`, an index into `crawl.bestiary`'s
  * table, its hit points, and its `state` ("asleep" or "awake").
  */
 export type Monster = {x: num, y: num, kind: num, hp: num, maxHp: num, state: str}
@@ -98,7 +98,7 @@ export type Grave = {x: num, y: num, name: str, level: num, cause: str, step: nu
  * A chunk: `map`, HEIGHT strings of WIDTH terrain characters; its `rooms`,
  * none on the surface; what lies and walks there; its stairs `down` and `up`
  * (none up on the surface); and a free `start`. The surface's are `outdoor`.
- * A settlement (`slug.games.crawl.town`) adds its `characters`, `walls`, and
+ * A settlement (`crawl.town`) adds its `characters`, `walls`, and
  * `place`; the engine adds `graves` and the `remains` of battles.
  */
 export type Chunk = {

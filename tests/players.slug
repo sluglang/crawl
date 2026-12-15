@@ -1,6 +1,6 @@
-val game = import("slug.games.crawl")
-val data = import("slug.games.crawl.data")
-val level = import("slug.games.crawl.level")
+val game = import("crawl")
+val data = import("crawl.data")
+val level = import("crawl.level")
 val {assertEqual, assertTrue} = import("slug.test")
 val {filter, map, reduce, must} = import("slug.std")
 val math = import("slug.math")
@@ -50,7 +50,7 @@ val twoTogether = fn(seed:num):list<{x: num, y: num}> {
 }
 
 @test
-val joiningTwiceKeepsTheSamePlayer = fn() {
+export val joiningTwiceKeepsTheSamePlayer = fn() {
     game.newGame(1)
     game.join("a", "Ann")
     val first = game.playerOf("a")
@@ -67,7 +67,7 @@ val assertThrowsType = fn(body:fn<any|nil>):str {
 }
 
 @test
-val newPlayersNeverStartOnEachOther = fn() {
+export val newPlayersNeverStartOnEachOther = fn() {
     game.newGame(2)
     val join = fn(i:num) {
         if (i < 40) {
@@ -86,7 +86,7 @@ val newPlayersNeverStartOnEachOther = fn() {
 }
 
 @test
-val playersBlockEachOther = fn() {
+export val playersBlockEachOther = fn() {
     val pair = twoTogether(3)
     setPlayer("a", {x: pair[1].x, y: pair[1].y})
     val turn = game.current().world.turn
@@ -96,7 +96,7 @@ val playersBlockEachOther = fn() {
 }
 
 @test
-val monstersGoForTheNearestPlayer = fn() {
+export val monstersGoForTheNearestPlayer = fn() {
     val pair = twoTogether(4)
     setMonsters("a", [{x: pair[1].x, y: pair[1].y, kind: kindNamed("kobold"), hp: 50, maxHp: 50, state: "awake"}])
     val go = fn(i:num) {
@@ -112,7 +112,7 @@ val monstersGoForTheNearestPlayer = fn() {
 }
 
 @test
-val aPlayerCanDieOnSomeoneElsesTurn = fn() {
+export val aPlayerCanDieOnSomeoneElsesTurn = fn() {
     val pair = twoTogether(5)
     setPlayer("b", {hp: 1})
     setMonsters("a", [{x: pair[1].x, y: pair[1].y, kind: kindNamed("troll"), hp: 50, maxHp: 50, state: "awake"}])
@@ -132,7 +132,7 @@ val aPlayerCanDieOnSomeoneElsesTurn = fn() {
 }
 
 @test
-val playersSeeEachOtherOnTheirScreens = fn() {
+export val playersSeeEachOtherOnTheirScreens = fn() {
     val pair = twoTogether(6)
     setPlayer("a", {x: pair[1].x, y: pair[1].y})
     assertEqual(game.text("a")[1 + pair[0].y][pair[0].x], "@")
@@ -142,7 +142,7 @@ val playersSeeEachOtherOnTheirScreens = fn() {
 }
 
 @test
-val snapshotsHoldEveryPlayer = fn() {
+export val snapshotsHoldEveryPlayer = fn() {
     twoTogether(7)
     game.command("a", "space", false)
     val saved = game.snapshot()

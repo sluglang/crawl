@@ -1,0 +1,31 @@
+name: Test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install the pinned Slug release
+        run: |
+          archive="$RUNNER_TEMP/slug-0.9.0-linux-x86_64.tar.gz"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/sluglang/slug-rs/releases/download/v0.9.0/slug-0.9.0-linux-x86_64.tar.gz
+          printf '%s  %s\n' '9cdeed3cd92c79891ed9acbc44dc2cc5c50033a65b796601133bb49e13eeed9f' "$archive" | sha256sum --check --strict
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          printf 'SLUG_HOME=%s\n' "$RUNNER_TEMP/slug-0.9.0-linux-x86_64" >> "$GITHUB_ENV"
+      - name: Fetch the pinned clutches
+        run: '"$SLUG_HOME/bin/slug" deps fetch'
+      - name: Test
+        run: '"$SLUG_HOME/bin/slug" tests/all.slug'
+      - name: Pack and run the archive
+        run: sh scripts/prepare-release.sh

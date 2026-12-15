@@ -1,8 +1,8 @@
-val game = import("slug.games.crawl")
-val level = import("slug.games.crawl.level")
-val town = import("slug.games.crawl.town")
-val empire = import("slug.games.crawl.empire")
-val lore = import("slug.games.crawl.lore")
+val game = import("crawl")
+val level = import("crawl.level")
+val town = import("crawl.town")
+val empire = import("crawl.empire")
+val lore = import("crawl.lore")
 val {assertEqual, assertTrue} = import("slug.test")
 val {filter, map, range, any, all, reduce, contains, must} = import("slug.std")
 val math = import("slug.math")
@@ -62,7 +62,7 @@ val built = fn(seed:num, size:num, s:town.Settlement):level.Chunk {
 }
 
 @test
-val settlementsAreOnLandApartWithTheStartTownNearTheMiddle = fn() {
+export val settlementsAreOnLandApartWithTheStartTownNearTheMiddle = fn() {
     map([1, 2, 3], fn(seed) {
         val places = town.place(seed, 32)
         assertEqual(places[0].kind, "town")
@@ -80,7 +80,7 @@ val settlementsAreOnLandApartWithTheStartTownNearTheMiddle = fn() {
 }
 
 @test
-val aTownHasAMarketAnInnGuardsAndAWayOut = fn() {
+export val aTownHasAMarketAnInnGuardsAndAWayOut = fn() {
     map([1, 2, 3, 4], fn(seed) {
         val s = town.place(seed, 32)[0]
         val lv = built(seed, 32, s)
@@ -101,7 +101,7 @@ val aTownHasAMarketAnInnGuardsAndAWayOut = fn() {
 }
 
 @test
-val aFortGuardsAWayDownInsideItsWalls = fn() {
+export val aFortGuardsAWayDownInsideItsWalls = fn() {
     val forts = filter(town.place(2, 32), fn(s) { s.kind == "fort" })
     val lv = built(2, 32, forts[0])
     assertTrue(inside(lv.walls, lv.down.x, lv.down.y))
@@ -114,7 +114,7 @@ val aFortGuardsAWayDownInsideItsWalls = fn() {
 }
 
 @test
-val newCharactersStartInTheStartTownsStreets = fn() {
+export val newCharactersStartInTheStartTownsStreets = fn() {
     game.newGame(5)
     map(["a", "b", "c"], fn(id) { game.join(id, id) })
     val home = game.current().world.settlements[0]
@@ -128,7 +128,7 @@ val newCharactersStartInTheStartTownsStreets = fn() {
 }
 
 @test
-val newCharactersStartOutsideTheWallsWhenTheTownIsFull = fn() {
+export val newCharactersStartOutsideTheWallsWhenTheTownIsFull = fn() {
     game.newGame(5)
     game.join("a", "Ann")
     val home = game.current().world.settlements[0]
@@ -195,7 +195,7 @@ val last = fn():str {
 }
 
 @test
-val walkingIntoATraderOpensTheirMenuAndTakesNoTime = fn() {
+export val walkingIntoATraderOpensTheirMenuAndTakesNoTime = fn() {
     inTown(6)
     val key = besideRole("trader", 0)
     val before = game.playerOf("a")
@@ -214,7 +214,7 @@ val walkingIntoATraderOpensTheirMenuAndTakesNoTime = fn() {
 }
 
 @test
-val buyingCostsGoldAndWhatIsBoughtIsKnown = fn() {
+export val buyingCostsGoldAndWhatIsBoughtIsKnown = fn() {
     inTown(7)
     val key = besideRole("trader", 100)
     game.command("a", key, false)
@@ -235,7 +235,7 @@ val buyingCostsGoldAndWhatIsBoughtIsKnown = fn() {
 }
 
 @test
-val sellingPaysHalfButNotForWhatIsInUseOrWhatTheDealerDoesNotWant = fn() {
+export val sellingPaysHalfButNotForWhatIsInUseOrWhatTheDealerDoesNotWant = fn() {
     inTown(8)
     val key = besideRole("trader", 0)
     val p = game.playerOf("a")
@@ -257,7 +257,7 @@ val sellingPaysHalfButNotForWhatIsInUseOrWhatTheDealerDoesNotWant = fn() {
 }
 
 @test
-val anInnFeedsHealsAndTellsRumours = fn() {
+export val anInnFeedsHealsAndTellsRumours = fn() {
     inTown(9)
     val key = besideRole("innkeeper", 30)
     setPlayer("a", {hp: 3, food: 100})
@@ -279,7 +279,7 @@ val anInnFeedsHealsAndTellsRumours = fn() {
 }
 
 @test
-val noMonstersComeToATown = fn() {
+export val noMonstersComeToATown = fn() {
     game.newGame(10, {regionEvery: 2})
     game.join("a", "Ann")
     val home = game.playerOf("a")
@@ -294,7 +294,7 @@ val noMonstersComeToATown = fn() {
 }
 
 @test
-val aWorldSavedBeforeSettlementsGainsThem = fn() {
+export val aWorldSavedBeforeSettlementsGainsThem = fn() {
     game.newGame(11)
     val s = game.snapshot()
     game.load(s + {world: s.world + {settlements: nil}})

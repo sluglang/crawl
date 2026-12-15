@@ -1,8 +1,8 @@
-val game = import("slug.games.crawl")
-val empire = import("slug.games.crawl.empire")
-val lore = import("slug.games.crawl.lore")
-val level = import("slug.games.crawl.level")
-val rng = import("slug.games.crawl.rng")
+val game = import("crawl")
+val empire = import("crawl.empire")
+val lore = import("crawl.lore")
+val level = import("crawl.level")
+val rng = import("crawl.rng")
 val {assertEqual, assertTrue} = import("slug.test")
 val {filter, map, range, reduce, all, any, must} = import("slug.std")
 
@@ -34,7 +34,7 @@ val levelOf = fn(id:str):level.Chunk {
 }
 
 @test
-val theDeadLeaveAGraveWithWhatTheyCarriedAroundIt = fn() {
+export val theDeadLeaveAGraveWithWhatTheyCarriedAroundIt = fn() {
     downstairs()
     val p = game.playerOf("a")
     val pack = p.pack
@@ -55,7 +55,7 @@ val abs = fn(n:num):num { if (n < 0) { -n } else { n } }
 val math_max = fn(a:num, b:num):num { if (a > b) { a } else { b } }
 
 @test
-val deathsAreRememberedAndToldOf = fn() {
+export val deathsAreRememberedAndToldOf = fn() {
     downstairs()
     val p = game.playerOf("a")
     starve()
@@ -73,7 +73,7 @@ val deathsAreRememberedAndToldOf = fn() {
 }
 
 @test
-val walkingOntoAGraveReadsIt = fn() {
+export val walkingOntoAGraveReadsIt = fn() {
     downstairs()
     val p = game.playerOf("a")
     starve()
@@ -92,7 +92,7 @@ val walkingOntoAGraveReadsIt = fn() {
 }
 
 @test
-val theFirstToComeDeeperIsRemembered = fn() {
+export val theFirstToComeDeeperIsRemembered = fn() {
     game.newGame(2, {history: 10})
     game.join("a", "Mara")
     // As if no one had been deeper than the surface.
@@ -117,7 +117,7 @@ val theFirstToComeDeeperIsRemembered = fn() {
 }
 
 @test
-val deedsAreToldInWords = fn() {
+export val deedsAreToldInWords = fn() {
     val e = {factions: [{name: "the Gnash Pack"}], annals: [], chronicle: []}
     val tell = fn(event:map<str, any|nil>):str { empire.tell(7, e, ({step: 0, kind: "deed", who: "Mara", at: "1,1,2"} + event) as empire.Event) }
     val where = empire.placeName(7, "1,1,2")
@@ -128,7 +128,7 @@ val deedsAreToldInWords = fn() {
 }
 
 @test
-val aHunterWhoThinsAFactionsRanksIsRemembered = fn() {
+export val aHunterWhoThinsAFactionsRanksIsRemembered = fn() {
     game.newGame(2, {history: 10})
     val w = game.current().world
     val e0 = w.empire
@@ -151,7 +151,7 @@ val aHunterWhoThinsAFactionsRanksIsRemembered = fn() {
 }
 
 @test
-val theAnnalsKeepOnlyTheLatestOfThePlayersEvents = fn() {
+export val theAnnalsKeepOnlyTheLatestOfThePlayersEvents = fn() {
     game.newGame(2, {history: 75})
     val e0 = game.current().world.empire
     val great = len(e0.annals)
@@ -163,7 +163,7 @@ val theAnnalsKeepOnlyTheLatestOfThePlayersEvents = fn() {
 }
 
 @test
-val innkeepersKeepARollOfTheFallen = fn() {
+export val innkeepersKeepARollOfTheFallen = fn() {
     game.newGame(2, {history: 10})
     game.join("a", "Ann")
     val lv = game.here("a")
@@ -187,7 +187,7 @@ val innkeepersKeepARollOfTheFallen = fn() {
 }
 
 @test
-val battlefieldsAreStrewnWithTheRemainsOfBattles = fn() {
+export val battlefieldsAreStrewnWithTheRemainsOfBattles = fn() {
     game.newGame(2, {history: 10})
     game.join("a", "Mara")
     val home = game.playerOf("a")
