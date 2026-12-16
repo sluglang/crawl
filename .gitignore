@@ -4,3 +4,5 @@
 dist/
 crawl.db*
 *.clutch
+# The theme the website fetches, kept by SSG.
+/website/.ssg/
