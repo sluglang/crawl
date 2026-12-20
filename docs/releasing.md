@@ -3,8 +3,8 @@
 Crawl is distributed as `crawl-<version>.clutch`, a runnable Slug archive. Each
 release also attaches it as `crawl.clutch`, so that
 `https://github.com/sluglang/crawl/releases/latest/download/crawl.clutch`
-always gives the newest. Slug 0.11.0 runs that name from an address, but not
-from a downloaded file.
+always gives the newest. Slug 0.11.0 runs that name from an address, and runs
+the downloaded file too.
 
 ## Prepare the files
 

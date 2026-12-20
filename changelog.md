@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0 (2026-12-20)
+
 - A website, at <https://sluglang.github.io/crawl/>. It fetches the `slug-docs`
   theme from SSG's release, instead of keeping a copy, and is built with SSG
   0.4.0 on Slug 0.11.0.
