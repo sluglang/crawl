@@ -62,7 +62,7 @@ val openOnRow = fn(lv:level.Chunk, y:num):list<num> {
 
 // Calls `body(cx, cy, depth)` for each chunk from -1 to 1 on each axis of
 // depths 1 and 2.
-val eachChunk = fn(body:fn<any|nil, num, num, num>) {
+val eachChunk = fn(body:fn(num, num, num):any|nil) {
     val go = fn(i:num) {
         if (i < 18) {
             body(i % 3 - 1, int(i / 3) % 3 - 1, int(i / 9) + 1)

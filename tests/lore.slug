@@ -46,7 +46,7 @@ val place = fn(key:str):str { empire.placeName(SEED, key) }
 
 // What `f` gives under each of `n` generators, seeded well apart (small
 // seeds draw alike at first).
-val under = fn<T>(n:num, f:fn<T>):list<T> { map(range(n), fn(i) { rng.within(rng.mix([i]), f) }) }
+val under = fn<T>(n:num, f:fn():T):list<T> { map(range(n), fn(i) { rng.within(rng.mix([i]), f) }) }
 
 @test
 export val distanceCountsRegionsAndBands = fn() {

@@ -14,7 +14,7 @@ recorded in the decisions
 
 ## Running a server
 
-From a checkout, with `slug` from a Slug 0.9.0 release:
+From a checkout, with `slug` from a Slug 0.11.0 release:
 
 ```sh
 slug . --host=0.0.0.0

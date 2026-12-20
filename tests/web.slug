@@ -45,7 +45,7 @@ val bytesOf = fn(response:http.Answer):bytes {
     match response.body { data:bytes => data; _ => 0x"" }
 }
 val streamOf = fn(response:http.Answer):source<str|bytes> {
-    match response.body { stream:source => stream; _ => throw Error {type: "test", msg: "the response does not stream"} }
+    match response.body { stream:source => stream; _ => throw Error(type = "test", msg = "the response does not stream") }
 }
 
 // A map event's data: where the player is, and the rows in view.
@@ -55,7 +55,7 @@ type Drawn = {you: [num, num], rows: list<str>, left: num, top: num, sight: list
 val nextEvent = fn(response:http.Answer):str {
     match recv(streamOf(response), 1000) {
         event:str => event
-        other => throw Error {type: "test", msg: "expected an event, got ${other}"}
+        other => throw Error(type = "test", msg = "expected an event, got ${other}")
     }
 }
 
@@ -131,7 +131,7 @@ export val aPlayerCanQueueOnlyAFewKeys = fn() {
     assertEqual(web.press(id, "space", false), true)
 }
 
-val map4 = fn<T>(body:fn<T>):list<T> { [body(), body(), body(), body()] }
+val map4 = fn<T>(body:fn():T):list<T> { [body(), body(), body(), body()] }
 
 @test
 export val itemPromptsOfferMatchingItems = fn() {
@@ -418,7 +418,7 @@ val streamed = fn(forks:num):list<list<str>> {
             match recv(stream, 0) {
                 nil => out
                 event:str => recur(out :+ event)
-                other => throw Error {type: "test", msg: "expected an event, got ${other}"}
+                other => throw Error(type = "test", msg = "expected an event, got ${other}")
             }
         }
         drain([])

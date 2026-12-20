@@ -145,7 +145,7 @@ export val aCaptainPaysForKillsUnderTheirRegion = fn() {
     game.command("a", "l", false)
     val m = match game.menu("a") {
         m: map => m
-        _ => throw Error {type: "test", msg: "no menu"}
+        _ => throw Error(type = "test", msg = "no menu")
     }
     val price = filter(empire.bounties(e, rx, ry), fn(b) { b.kind == "orc" })[0].price
     assertTrue(contains(m.title, "gold an orc"))

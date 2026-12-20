@@ -18,11 +18,11 @@ jobs:
           persist-credentials: false
       - name: Install the pinned Slug release
         run: |
-          archive="$RUNNER_TEMP/slug-0.9.0-linux-x86_64.tar.gz"
-          curl --fail --location --retry 3 --output "$archive" https://github.com/sluglang/slug-rs/releases/download/v0.9.0/slug-0.9.0-linux-x86_64.tar.gz
-          printf '%s  %s\n' '9cdeed3cd92c79891ed9acbc44dc2cc5c50033a65b796601133bb49e13eeed9f' "$archive" | sha256sum --check --strict
+          archive="$RUNNER_TEMP/slug-0.11.0-linux-x86_64.tar.gz"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/sluglang/slug-rs/releases/download/v0.11.0/slug-0.11.0-linux-x86_64.tar.gz
+          printf '%s  %s\n' 'b7c8b7bf5170d2d28b195831de8cea72a7a91de5c04dc180fd886b6e0d6f1cfc' "$archive" | sha256sum --check --strict
           tar -xzf "$archive" -C "$RUNNER_TEMP"
-          printf 'SLUG_HOME=%s\n' "$RUNNER_TEMP/slug-0.9.0-linux-x86_64" >> "$GITHUB_ENV"
+          printf 'SLUG_HOME=%s\n' "$RUNNER_TEMP/slug-0.11.0-linux-x86_64" >> "$GITHUB_ENV"
       - name: Fetch the pinned clutches
         run: '"$SLUG_HOME/bin/slug" deps fetch'
       - name: Test

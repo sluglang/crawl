@@ -182,7 +182,7 @@ val inTown = fn(seed:num) {
 val openMenu = fn():{title: str, page: str, entries: list<{key: str, label: str}>} {
     match game.menu("a") {
         m: map => m
-        _ => throw Error {type: "test", msg: "no menu open"}
+        _ => throw Error(type = "test", msg = "no menu open")
     }
 }
 

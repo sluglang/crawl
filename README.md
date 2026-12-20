@@ -25,7 +25,7 @@ internet.
 
 ## Run it with Slug
 
-With a [Slug](https://github.com/sluglang/slug-rs/releases) 0.9.0 release on
+With a [Slug](https://github.com/sluglang/slug-rs/releases) 0.11.0 release on
 your `PATH`:
 
 ```sh
