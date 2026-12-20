@@ -1,5 +1,5 @@
 name = "crawl"
-version = "0.1.0"
+version = "0.2.0"
 
 # What Crawl imports, pinned to the published release. slug-io-fs is only for
 # the tests.

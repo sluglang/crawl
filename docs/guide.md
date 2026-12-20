@@ -27,7 +27,7 @@ runs on any machine with this version of Slug or later installed:
 ```sh
 mkdir -p dist
 slug pack . dist
-slug dist/crawl-0.1.0.clutch --host=0.0.0.0
+slug dist/crawl-0.2.0.clutch --host=0.0.0.0
 ```
 
 The server prints its address and the world's seed. Phones and other
