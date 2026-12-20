@@ -61,7 +61,7 @@ export val joiningTwiceKeepsTheSamePlayer = fn() {
     assertEqual(assertThrowsType(fn() { game.playerOf("b") }), "crawl.player")
 }
 
-val assertThrowsType = fn(body:fn<any|nil>):str {
+val assertThrowsType = fn(body:fn():any|nil):str {
     val {assertThrows} = import("slug.test")
     (assertThrows(body) as {type: str}).type
 }

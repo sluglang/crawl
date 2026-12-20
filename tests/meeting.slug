@@ -42,7 +42,7 @@ val meetBo = fn() { game.command("a", "l", false) }
 val openMenu = fn(id:str):{title: str, page: str, entries: list<{key: str, label: str}>} {
     match game.menu(id) {
         m: map => m
-        _ => throw Error {type: "test", msg: id + " has no menu open"}
+        _ => throw Error(type = "test", msg = id + " has no menu open")
     }
 }
 

@@ -13,7 +13,7 @@ failures before changing the environment.
 
 - Purpose: a multiplayer roguelike served to web browsers; see docs/guide.md.
   The reasons the world is built as it is are in docs/decisions/.
-- Runtime: the Slug 0.9.0 release at `$SLUG_HOME/bin/slug`.
+- Runtime: the Slug 0.11.0 release at `$SLUG_HOME/bin/slug`.
 - Required clutches: pinned in `project.toml`. `slug-db-sqlite` loads the
   system SQLite, and no release builds it for Windows.
 - Source: src/main.slug starts the server; src/crawl.slug is the game, and
