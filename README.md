@@ -43,13 +43,14 @@ slug add <name>         # depend on a clutch
 
 The source of the website is in `website/`, with the guide and decisions
 mounted from `docs/`, so edit them there. Build it with
-[SSG](https://github.com/sluglang/ssg) 0.2.0:
+[SSG](https://github.com/sluglang/ssg) 0.4.0:
 
 ```sh
-slug ssg-0.2.0.clutch serve --project website --port 8000
+slug ssg-0.4.0.clutch serve --project website --port 8000
 ```
 
-`website/themes/slug-docs` is a copy of SSG's documentation theme.
+SSG fetches its `slug-docs` documentation theme from its release, as
+`website/site.toml` pins.
 
 ## History
 
