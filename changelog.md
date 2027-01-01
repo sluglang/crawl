@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Crawl now runs on Slug 0.14.0, which it needs, with its clutches pinned to
+  that release. The website is built with SSG 0.5.3, and the tests run with
+  `slug test`.
+
 ## 0.2.0 (2026-12-20)
 
 - A website, at <https://sluglang.github.io/crawl/>. It fetches the `slug-docs`

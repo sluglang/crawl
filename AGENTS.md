@@ -13,7 +13,7 @@ failures before changing the environment.
 
 - Purpose: a multiplayer roguelike served to web browsers; see docs/guide.md.
   The reasons the world is built as it is are in docs/decisions/.
-- Runtime: the Slug 0.11.0 release at `$SLUG_HOME/bin/slug`.
+- Runtime: the Slug 0.14.0 release at `$SLUG_HOME/bin/slug`.
 - Required clutches: pinned in `project.toml`. `slug-db-sqlite` loads the
   system SQLite, and no release builds it for Windows.
 - Source: src/main.slug starts the server; src/crawl.slug is the game, and
@@ -21,14 +21,14 @@ failures before changing the environment.
   town, region, empire, lore, bestiary, data and rng. Templates, scripts and
   styles are in assets/.
 - Run: `"$SLUG_HOME/bin/slug" .`
-- Tests: `"$SLUG_HOME/bin/slug" tests/all.slug`. A new test file must be
-  listed there, and its tests exported.
+- Tests: `"$SLUG_HOME/bin/slug" test`, which runs every `@test` under
+  `src/` and `tests/`.
 - Release: docs/releasing.md.
 - Configuration: none required; options such as `port` go in `slug.toml`
   under `[main]`, or on the command line as `--port=9000`.
 - Record user-visible changes in `changelog.md` under `Unreleased`.
 
-For the conventional layout, start with `slug .` and `slug tests/all.slug`,
+For the conventional layout, start with `slug .` and `slug test`,
 writing the runner's path for `slug`.
 
 ## Working rules

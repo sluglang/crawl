@@ -1,5 +1,5 @@
 # Marks the project root; slug.toml beside it holds the configuration.
 
 [dependencies.slug-io-fs]
-url = "https://github.com/sluglang/slug-rs/releases/download/v0.11.0/slug-io-fs-0.11.0.clutch"
-sha256 = "8cdec8585dea8adca8948c76a34d82a92791bad33f96fc886ba5eba5c97eed2b"
+url = "https://github.com/sluglang/slug-rs/releases/download/v0.14.0/slug-io-fs-0.14.0.clutch"
+sha256 = "25d51eba38c24f47c130aed817f52ddc8af9fcd56e0a4a23d1938f72e99da755"
