@@ -3,7 +3,7 @@
 Crawl is distributed as `crawl-<version>.clutch`, a runnable Slug archive. Each
 release also attaches it as `crawl.clutch`, so that
 `https://github.com/sluglang/crawl/releases/latest/download/crawl.clutch`
-always gives the newest. Slug 0.11.0 runs that name from an address, and runs
+always gives the newest. Slug 0.14.0 runs that name from an address, and runs
 the downloaded file too.
 
 ## Prepare the files
@@ -13,7 +13,7 @@ the version in `project.toml`, then run:
 
 ```sh
 "$SLUG_HOME/bin/slug" deps fetch
-"$SLUG_HOME/bin/slug" tests/all.slug
+"$SLUG_HOME/bin/slug" test
 sh scripts/prepare-release.sh
 (cd dist/release && shasum -a 256 -c SHA256SUMS)
 ```
